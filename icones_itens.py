@@ -127,7 +127,33 @@ def por_nas_tabelas(pagina):
         svg = f'<svg class="item" viewBox="0 0 512 512" aria-hidden="true" focusable="false">{desenho}</svg>'
         return m.group(1) + svg + m.group(2) + m.group(3)
 
-    pagina = re.sub(r"(<tr[^>]*>\s*<t[dh][^>]*>)(.*?)(</t[dh]>)", celula, pagina, flags=re.S)
+    def limpo(x):
+        return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+    def tabela(m):
+        t = m.group(0)
+        novo = re.sub(r"(<tr[^>]*>\s*<t[dh][^>]*>)(.*?)(</t[dh]>)", celula, t, flags=re.S)
+        if novo == t:
+            return t
+        # tabela de itens vira uma grade de cartões; cada célula leva o nome da coluna
+        colunas = [limpo(c) for c in re.findall(r"<th\b[^>]*>(.*?)</th>", novo.split("</thead>")[0], re.S)]
+
+        def linha(r):
+            n = [0]
+
+            def td(c):
+                i = n[0]
+                n[0] += 1
+                rotulo = html.escape(colunas[i]) if i < len(colunas) else ""
+                longo = " data-longo" if i and len(limpo(c.group(2))) > 26 else ""
+                return f'<td{c.group(1)} data-l="{rotulo}"{longo}>{c.group(2)}</td>'
+            return re.sub(r"<td\b([^>]*)>(.*?)</td>", td, r.group(0), flags=re.S)
+
+        cabeca, sep, resto = novo.partition("</thead>")
+        resto = re.sub(r"<tr\b.*?</tr>", linha, resto, flags=re.S)
+        return (cabeca + sep + resto).replace("<table", '<table data-cartas', 1)
+
+    pagina = re.sub(r"<table\b.*?</table>", tabela, pagina, flags=re.S)
     faltam = set(ICONES) - usados
     if faltam:
         raise SystemExit(f"itens sem linha na tabela: {sorted(faltam)}")
