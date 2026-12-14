@@ -15,6 +15,7 @@ revisão.
 - Página inicial nova, animada, com as capas em carrossel.
 - Site com fundo cósmico animado e pinturas próprias.
 - Recorte das ilustrações refeito e uma arte para cada classe.
+- Um ícone desenhado em cada item (game-icons.net, CC BY 3.0).
 - Nenhuma regra mudou.
 
 ## [0.19.0] - 2026-09-26

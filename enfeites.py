@@ -5,6 +5,8 @@ Os diagramas repetem números que já estão no texto: mudou a regra, mude aqui.
 import pathlib
 import re
 
+from icones_itens import por_nas_tabelas
+
 RAIZ = pathlib.Path(__file__).parent
 
 # ---- ícones (traço, 24x24, cor do tema) -----------------------------------
@@ -124,6 +126,8 @@ ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
 ol.escada{list-style:none;margin:0;padding:0}
 ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
 ol.escada b{min-width:1.6em}
+svg.item{width:1.9em;height:1.9em;margin-right:.45em;vertical-align:-.55em;fill:var(--acento);filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.credito{text-align:center;font-size:.75em;color:var(--texto-suave);padding:0 1rem}
 """
 
 
@@ -162,6 +166,11 @@ def enfeitar(html, pagina):
         raise SystemExit(f"{pagina}: títulos não encontrados para enfeitar: {sorted(faltam)}")
     final = "".join(saida)
     if pagina == "livro-do-jogador.html":
+        final = por_nas_tabelas(final)
+        # a licença CC BY 3.0 pede o crédito
+        final = final.replace("</body>", '<p class="credito">Ícones de itens: <a href="https://game-icons.net">game-icons.net</a> '
+                              '(Lorc, Delapouite e outros), CC BY 3.0.</p></body>') if "</body>" in final else final + (
+            '<p class="credito">Ícones de itens: <a href="https://game-icons.net">game-icons.net</a> (Lorc, Delapouite e outros), CC BY 3.0.</p>')
         for nome, arq, alt in CLASSES:
             final, n = re.subn(rf'(>{nome}</h3>\s*</div>)',
                                lambda m: m.group(1) + arte(arq, alt, ""), final, count=1)
