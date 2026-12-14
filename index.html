@@ -20,9 +20,15 @@ body{margin:0;background:#100D0C;color:var(--texto);
   font:17px/1.65 Charter,"Sitka Text",Georgia,serif;overflow-x:hidden}
 #brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .ceu{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.ceu::before{content:"";position:absolute;inset:-4%;background:url(imagens/site/fundo.webp) center/cover;animation:deriva 40s ease-in-out infinite alternate}
+.ceu::before{content:"";position:absolute;inset:-4%;background:url(imagens/site/fundo.webp) center/cover;animation:deriva 24s ease-in-out infinite alternate}
 .ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#100D0C33,#100D0Cb3 75%),linear-gradient(#0000 40%,#100D0Ccc)}
-@keyframes deriva{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes deriva{from{transform:scale(1.02) translate(1.5%,1%)}to{transform:scale(1.18) translate(-3%,-2.5%)}}
+/* clarões da nebulosa: acendem e passeiam */
+.ceu b{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,#e8632c66,#0000);mix-blend-mode:screen;animation:clarao 11s ease-in-out infinite alternate}
+.ceu b:first-child{left:-25vmax;top:-20vmax}
+.ceu b:nth-child(2){right:-30vmax;bottom:-25vmax;background:radial-gradient(closest-side,#f7c77e55,#0000);animation-duration:15s;animation-delay:-6s}
+@keyframes clarao{from{opacity:.15;transform:translate(0,0) scale(.8)}to{opacity:.9;transform:translate(14vmax,8vmax) scale(1.15)}}
+.ceu::after{z-index:1}
 #progresso{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brasa),var(--ouro));transform-origin:0 50%;transform:scaleX(0);z-index:100}
 header,main,footer{position:relative;z-index:1}
 
@@ -145,7 +151,9 @@ footer a{color:var(--bronze)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   h1 .l,header .lema,.estante{animation-name:aparece!important}
-  .arte img,.desce,.ceu::before,.livro.ativo::after,.painel>div{animation:none}
+  .arte img,.desce,.livro.ativo::after,.painel>div{animation:none}
+  .ceu::before{animation-duration:45s}
+  .ceu b{animation-duration:24s}
   .livro,.seta,.ler,.pilar,.classe img,.arte img{transition-property:opacity,box-shadow,filter}
   .revela,.escada li{transform:none}
   .abertura{animation:sumir .9s 2.2s forwards,some 0s 3.1s forwards}
@@ -159,7 +167,7 @@ footer a{color:var(--bronze)}
 <noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
 <body>
-<div class="ceu" aria-hidden="true"></div>
+<div class="ceu" aria-hidden="true"><b></b><b></b></div>
 <div class="abertura" id="abertura" aria-hidden="true">
   <i></i><i></i>
   <div>
@@ -401,13 +409,13 @@ function quadro(t) {
     if (s.y < -10) faiscas[i] = nova();
     ponto(s.x, s.y, s.r, `rgba(247,${150 + s.r * 40 | 0},80,.55)`);
   });
-  if (calmo === 1 && !cometa && t > proximo) cometa = {x: Math.random() * W * .7, y: Math.random() * H * .4, t};
+  if (!cometa && t > proximo) cometa = {x: Math.random() * W * .7, y: Math.random() * H * .4, t};
   if (cometa) {
-    const p = (t - cometa.t) / 1100, x = cometa.x + p * 420, y = cometa.y + p * 190;
+    const p = (t - cometa.t) / (1100 / calmo ** .5), x = cometa.x + p * 420, y = cometa.y + p * 190;
     const g = ctx.createLinearGradient(x - 140, y - 63, x, y);
     g.addColorStop(0, "rgba(247,199,126,0)"); g.addColorStop(1, `rgba(255,244,220,${Math.sin(Math.PI * Math.min(p, 1))})`);
     ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 140, y - 63); ctx.lineTo(x, y); ctx.stroke();
-    if (p >= 1) { cometa = null; proximo = t + 2000 + Math.random() * 4000; }
+    if (p >= 1) { cometa = null; proximo = t + 1500 + Math.random() * 3000; }
   }
   requestAnimationFrame(quadro);
 }
