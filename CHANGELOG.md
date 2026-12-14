@@ -4,6 +4,17 @@ Todas as mudanças relevantes de **Ascensão dos Semideuses** serão registradas
 neste arquivo. O projeto está em beta e usa versionamento semântico a partir desta
 revisão.
 
+## [0.20.0] - 2026-12-14
+
+### Livros ilustrados
+
+- Ilustrações originais sem fundo no Livro do Jogador, no Bestiário, no Grimório e no Guia.
+- Ícones nos títulos de capítulo.
+- Diagramas de regras que já existiam: a rolagem, os três recursos, as sete etapas, o turno, a Escala de Kleos, a doma, a Descrença e o tamanho da campanha.
+- Capas novas nos cinco livros; a do Guia do Mestre corrige "Ascenção" para "Ascensão".
+- Página inicial nova, animada, com as capas em carrossel.
+- Nenhuma regra mudou.
+
 ## [0.19.0] - 2026-09-26
 
 ### Briga — a luta sem arma

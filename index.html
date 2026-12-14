@@ -9,241 +9,211 @@
 <meta property="og:description" content="Semideuses gregos no mundo moderno. Livro do Jogador, Bestiário, Grimório, Guia do Mestre e a Ficha do Herói preenchível.">
 <meta property="og:image" content="imagens/capa.png">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:,">
 <style>
-:root {
-  --brasa: #E8632C;
-  --bronze: #C49A5C;
-  --fundo: #0C0A09;
-  --superficie: #16110F;
-  --texto: #EBE3D6;
-  --suave: #A2968676;
-  --suave-cheio: #A29686;
-  --borda: #2E2520;
-  --titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --texto-f: Charter, "Bitstream Charter", "Sitka Text", Georgia, serif;
-  --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(120% 90% at 50% 118%, rgba(232,99,44,.30) 0%, rgba(232,99,44,.06) 45%, transparent 72%),
-    var(--fundo);
-  color: var(--texto);
-  font-family: var(--texto-f);
-  font-size: 17px;
-  line-height: 1.65;
-  display: flex;
-  flex-direction: column;
-}
-main {
-  flex: 1;
-  width: 100%;
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 8vh, 5rem) clamp(1.2rem, 5vw, 2.5rem) 3rem;
-}
-.topo { text-align: center; margin-bottom: clamp(2.5rem, 7vh, 4rem); }
-.selo { margin: 0 auto 1.8rem; display: block; }
-h1 {
-  font-family: var(--titulo);
-  font-size: clamp(2rem, 7vw, 3.6rem);
-  line-height: .98;
-  text-transform: uppercase;
-  letter-spacing: .02em;
-  margin: 0 0 .5rem;
-  color: #F7C77E;
-  text-shadow: 0 0 44px rgba(232,99,44,.35);
-  text-wrap: balance;
-}
-h1 span { display: block; color: var(--texto); }
-.tagline {
-  font-family: var(--sans);
-  text-transform: uppercase;
-  letter-spacing: .3em;
-  font-size: .72rem;
-  color: var(--bronze);
-  padding-left: .3em;
-  margin: 0 0 1.6rem;
-}
-.pitch {
-  max-width: 30rem; margin: 0 auto;
-  color: #D5C9B8; font-size: 1.06rem; text-wrap: pretty;
-}
+:root{--brasa:#E8632C;--bronze:#C49A5C;--ouro:#F7C77E;--texto:#EBE3D6;--suave:#C3B7A5;
+  --titulo:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#33201a 0%,#140f0d 55%,#0a0807 100%);color:var(--texto);
+  font:17px/1.65 Charter,"Sitka Text",Georgia,serif;overflow-x:hidden}
+#brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#progresso{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brasa),var(--ouro));transform-origin:0 50%;transform:scaleX(0);z-index:100}
+header,main,footer{position:relative;z-index:1}
 
-.estante {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.4rem;
-}
-.livro {
-  display: flex; flex-direction: column;
-  background: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: 4px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  transition: border-color .18s, transform .18s;
-}
-.livro:hover, .livro:focus-visible {
-  border-color: var(--bronze);
-  transform: translateY(-3px);
-}
-.livro:focus-visible { outline: 2px solid var(--brasa); outline-offset: 3px; }
-.livro img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--borda); }
-.livro .corpo { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
-.livro .tomo {
-  font-family: var(--sans); font-size: .64rem;
-  text-transform: uppercase; letter-spacing: .2em;
-  color: var(--bronze); margin: 0 0 .35rem; padding-left: .2em;
-}
-.livro h2 { font-family: var(--titulo); font-size: 1.4rem; margin: 0 0 .5rem; }
-.livro p { margin: 0 0 1rem; font-size: .95rem; color: var(--suave-cheio); }
-.livro .abrir {
-  margin-top: auto;
-  font-family: var(--sans); font-size: .72rem;
-  text-transform: uppercase; letter-spacing: .13em;
-  color: var(--brasa);
-}
-.livro.indisponivel { opacity: .72; }
-.livro.indisponivel .abrir { color: var(--suave-cheio); }
+header{text-align:center;padding:44px 16px 4px}
+.selo{display:block;margin:0 auto 12px}
+.selo polygon{stroke-dasharray:280;animation:traca 1.6s ease both}
+.selo circle{animation:pulsa 2.4s ease-in-out infinite}
+@keyframes traca{from{stroke-dashoffset:280}}
+@keyframes pulsa{50%{opacity:.35}}
+h1{margin:0;font:700 clamp(30px,7.4vw,76px)/1 var(--titulo);text-transform:uppercase;letter-spacing:.02em;color:var(--ouro);text-shadow:0 0 44px #e8632c66}
+h1 span{display:block}
+h1 .l{display:inline-block;animation:letra .7s cubic-bezier(.2,.8,.2,1) both}
+h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
+@keyframes letra{from{opacity:0;transform:translateY(34px) rotate(8deg);filter:blur(6px)}}
+.lema{max-width:560px;margin:14px auto 0;color:var(--suave);font-style:italic;animation:sobe 1s ease .9s both}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
 
-.oficina {
-  margin-top: 3rem;
-  border-top: 1px solid var(--borda);
-  padding-top: 2rem;
-  font-size: .95rem;
-  color: var(--suave-cheio);
-}
-.oficina h3 {
-  font-family: var(--sans); font-size: .7rem;
-  text-transform: uppercase; letter-spacing: .18em;
-  color: var(--bronze); margin: 0 0 .8rem; padding-left: .18em;
-}
-.oficina p { max-width: 38rem; margin: 0 0 .9rem; }
-a.linha { color: var(--brasa); }
+/* ---------- estante ---------- */
+.estante{--l:clamp(190px,27vw,280px);position:relative;height:calc(var(--l)*1.5 + 40px);max-width:1100px;margin:20px auto 0;perspective:1300px;touch-action:pan-y;animation:sobe 1s ease 1.1s both}
+.livro{position:absolute;left:50%;top:16px;width:var(--l);aspect-ratio:2/3;margin-left:calc(var(--l)/-2);padding:0;border:0;border-radius:4px 9px 9px 4px;
+  cursor:pointer;background:#16110f;box-shadow:0 22px 40px #000c;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s,box-shadow .5s}
+.livro img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.livro::before{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,#0007,#0000);border-radius:inherit}
+.livro::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#0000 40%,#fff4 50%,#0000 60%) 160% 0/250% 100% no-repeat}
+.livro.ativo{box-shadow:0 30px 60px #000e,0 0 0 2px var(--bronze),0 0 60px #e8632c55}
+.livro.ativo::after{animation:reflexo 4.5s ease-in-out 1s infinite}
+@keyframes reflexo{0%,55%{background-position:160% 0}85%,100%{background-position:-60% 0}}
+.livro:focus-visible,.seta:focus-visible{outline:3px solid var(--ouro);outline-offset:5px}
+.seta{position:absolute;top:44%;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid #c49a5c99;background:#140f0dcc;color:var(--ouro);font-size:28px;cursor:pointer;transition:background .2s,transform .2s}
+.seta:hover{background:#3a2419;transform:scale(1.08)}
+.seta.esq{left:max(8px,4vw)}.seta.dir{right:max(8px,4vw)}
+.pontos{display:flex;justify-content:center;gap:10px}
+.pontos button{width:11px;height:11px;border-radius:50%;border:1px solid var(--bronze);background:transparent;padding:0;cursor:pointer;transition:background .3s,transform .3s}
+.pontos button[aria-current="true"]{background:var(--ouro);transform:scale(1.3)}
+.painel{max-width:620px;margin:20px auto 0;padding:0 18px;text-align:center;min-height:240px}
+.painel>div{animation:sobe .5s cubic-bezier(.2,.8,.2,1)}
+.sobre{font:600 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--brasa)}
+.painel h2{margin:.35em 0 .1em;font:700 clamp(28px,5vw,40px)/1.1 var(--titulo)}
+.painel p{margin:.3em 0 1.1em;color:var(--suave)}
+.ler{display:inline-block;padding:13px 34px;background:#b8471c;color:#fff;text-decoration:none;font:700 16px/1 var(--sans);letter-spacing:.08em;border-radius:3px;box-shadow:0 6px 18px #e8632c55;transition:transform .2s,box-shadow .2s}
+.ler:hover{transform:translateY(-2px);box-shadow:0 10px 26px #e8632c99}
+.desce{display:block;width:max-content;margin:14px auto 34px;color:var(--bronze);text-decoration:none;font:13px var(--sans);letter-spacing:.3em;text-transform:uppercase;animation:flutua 2.2s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(6px)}}
 
-footer {
-  border-top: 1px solid var(--borda);
-  padding: 1.6rem clamp(1.2rem, 5vw, 2.5rem);
-  text-align: center;
-  font-family: var(--sans);
-  font-size: .7rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #6E6355;
-}
-footer a { color: #8A7C69; text-decoration: none; }
-footer a:hover { color: var(--bronze); }
-.independencia {
-  margin-top: 2rem; padding: 1rem 1.2rem;
-  border: 1px solid var(--borda); background: rgba(22,17,15,.72);
-  color: var(--suave-cheio); font-family: var(--sans); font-size: .76rem;
-  line-height: 1.55; text-align: center;
-}
-.independencia strong { color: var(--bronze); }
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
+/* ---------- landing ---------- */
+.numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;max-width:980px;margin:0 auto;padding:26px 18px;border-block:1px solid #c49a5c40;text-align:center}
+.numeros b{display:block;font:700 40px/1 var(--titulo);color:var(--ouro)}
+.numeros span{font:12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--suave)}
+.secao{max-width:1060px;margin:0 auto;padding:72px 20px}
+.secao h2{margin:.35em 0;font:700 clamp(28px,4.6vw,44px)/1.1 var(--titulo)}
+.secao h2::after{content:"";display:block;width:70px;height:3px;margin-top:14px;background:linear-gradient(90deg,var(--brasa),var(--ouro));transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .3s}
+.visivel h2::after{transform:scaleX(1)}
+.secao p{color:var(--suave)}.secao strong{color:var(--texto)}
+.centro{text-align:center;max-width:700px;margin:0 auto}
+.centro h2::after{margin-inline:auto;transform-origin:50% 50%}
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
+.pilar{background:#c49a5c0d;border:1px solid #c49a5c33;border-top:3px solid var(--brasa);border-radius:4px;padding:20px;transition:opacity .8s,transform .35s,border-color .3s}
+.pilar.visivel:hover{transform:translateY(-5px);border-color:#c49a5c99}
+.pilar h3{margin:0 0 .3em;font:700 21px/1.2 var(--titulo);color:var(--ouro)}
+.pilar p{margin:0;font-size:15.5px}
+.bloco{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.bloco.inv .arte{order:-1}
+.arte img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px #f6f0e238);animation:boia 6s ease-in-out infinite}
+@keyframes boia{50%{transform:translateY(-12px)}}
+.d20{width:84px;height:84px;fill:none;stroke:var(--ouro);stroke-width:1.4;stroke-linejoin:round;cursor:pointer}
+.d20:focus{outline:none}.d20:focus-visible{outline:3px solid var(--ouro);outline-offset:5px}
+.d20.rolando{animation:rola .8s cubic-bezier(.3,1.3,.5,1)}
+@keyframes rola{from{transform:rotate(-720deg) scale(.5)}}
+.dados{display:flex;align-items:center;gap:18px}
+.dados output{font:700 34px var(--titulo);color:var(--ouro);min-width:2ch}
+.escada{list-style:none;margin:18px 0 0;padding:0}
+.escada li{display:flex;gap:12px;width:calc(40% + var(--n)*6%);margin:4px 0;padding:3px 12px;font:14px var(--sans);border-left:4px solid var(--brasa);border-radius:0 4px 4px 0;background:#e8632c22;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--n)*70ms)}
+.visivel .escada li{transform:scaleX(1)}
+.escada b{min-width:1.5em;color:var(--ouro)}
+.cta{text-align:center;padding:80px 20px 50px;background:linear-gradient(#0000,#e8632c22)}
+.cta h2{font:700 clamp(28px,4.6vw,44px)/1.1 var(--titulo);margin:0 0 .7em}
+.cta .ler{animation:brilha 2.4s ease-in-out infinite}
+@keyframes brilha{50%{box-shadow:0 0 0 8px #e8632c22,0 10px 30px #e8632c88}}
+.oficina{max-width:700px;margin:0 auto;padding:40px 20px;font-size:15px;color:var(--suave)}
+.oficina h3{font:12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+a.linha{color:var(--brasa)}
+.independencia{max-width:760px;margin:0 auto 24px;padding:14px 18px;border:1px solid #c49a5c33;font:13px/1.55 var(--sans);text-align:center;color:var(--suave)}
+.independencia strong{color:var(--bronze)}
+footer{padding:22px 18px 30px;text-align:center;font:12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A7C69}
+footer a{color:var(--bronze)}
+.revela{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.revela.visivel{opacity:1;transform:none}
+@media (max-width:820px){.bloco{grid-template-columns:1fr;gap:22px}.bloco.inv .arte{order:0}.secao{padding:52px 18px}}
+/* menos movimento: ficam os fades; some o que desloca */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-property:opacity!important}
+  .revela,.escada li{transform:none}
+  #brasas{display:none}}
 </style>
+<noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
 <body>
+<canvas id="brasas" aria-hidden="true"></canvas>
+<div id="progresso" aria-hidden="true"></div>
+<header>
+  <svg class="selo" width="68" height="68" viewBox="0 0 100 100" aria-hidden="true">
+    <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="#C49A5C" stroke-width="1.6"/>
+    <path d="M50 26 L62 50 L50 74 L38 50 Z" fill="none" stroke="#F7C77E" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="3.5" fill="#E8632C"/>
+  </svg>
+  <h1><span>A Ascensão dos</span> <span>Semideuses</span></h1>
+  <p class="lema">Você descobriu tarde demais que um dos seus pais não era humano. O mundo já sabia. Os monstros também.</p>
+</header>
+
 <main>
-  <div class="topo">
-    <svg class="selo" width="72" height="72" viewBox="0 0 100 100" aria-hidden="true">
-      <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="#C49A5C" stroke-width="1.6"/>
-      <path d="M50 26 L62 50 L50 74 L38 50 Z" fill="none" stroke="#F7C77E" stroke-width="1.5"/>
-      <circle cx="50" cy="50" r="3.5" fill="#E8632C"/>
-    </svg>
-    <h1>A Ascensão dos <span>Semideuses</span></h1>
-    <p class="tagline">RPG de mesa</p>
-    <p class="pitch">
-      Você descobriu tarde demais que um dos seus pais não era humano.
-      O mundo já sabia. Os monstros também.
-    </p>
+  <div class="estante" id="estante" role="region" aria-roledescription="carrossel" aria-label="Os livros">
+    <button class="seta esq" id="ant" aria-label="Livro anterior">‹</button>
+    <button class="seta dir" id="prox" aria-label="Próximo livro">›</button>
+  </div>
+  <div class="pontos" id="pontos"></div>
+  <section class="painel" aria-live="polite"><div id="painel"></div></section>
+  <noscript><p class="centro"><a class="linha" href="livro-do-jogador.html">Livro do Jogador</a> · <a class="linha" href="bestiario.html">Bestiário</a> · <a class="linha" href="grimorio.html">Grimório</a> · <a class="linha" href="guia.html">Guia do Mestre</a> · <a class="linha" href="ficha.html">Ficha do Herói</a></p></noscript>
+  <a class="desce" href="#jogo">Conheça o jogo ↓</a>
+
+  <div class="numeros revela">
+    <div><b>20</b><span>níveis</span></div>
+    <div><b>3</b><span>classes</span></div>
+    <div><b>38</b><span>criaturas</span></div>
+    <div><b>11</b><span>degraus de Kleos</span></div>
+    <div><b>5</b><span>livros</span></div>
   </div>
 
-  <div class="estante">
-    <a class="livro" href="livro-do-jogador.html">
-      <img src="imagens/thumb-jogador.jpg" width="520" height="924" loading="lazy"
-           alt="Capa: quatro semideuses armados encarando um titã sobre uma cidade em chamas">
-      <div class="corpo">
-        <p class="tomo">Livro I</p>
-        <h2>Livro do Jogador</h2>
-        <p>Tudo que você precisa para começar a jogar: o d20, criação de personagem
-          em sete etapas, combate, e o motor completo de criação de habilidades.</p>
-        <span class="abrir">Abrir o livro →</span>
-      </div>
-    </a>
+  <section class="secao" id="jogo">
+    <div class="centro revela">
+      <span class="sobre">O jogo</span>
+      <h2>Sangue divino, problemas mortais</h2>
+      <p>Um RPG de mesa sobre semideuses gregos no mundo de hoje: metrô, escola, boleto e hidra.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar revela"><h3>Parente divino</h3><p>Um dos seus pais é um deus. A linhagem define o que desperta em você.</p></div>
+      <div class="pilar revela"><h3>Húbris</h3><p>Todo herói tem a sua falha, e ela entra na mesa junto com ele.</p></div>
+      <div class="pilar revela"><h3>Crie seus poderes</h3><p>Um motor de pontos monta cada habilidade: alcance, duração e efeito.</p></div>
+      <div class="pilar revela"><h3>A Névoa</h3><p>Magia aprendida. Quem se recusa a acreditar consegue desfazê-la.</p></div>
+    </div>
+  </section>
 
-    <a class="livro" href="bestiario.html">
-      <img src="imagens/thumb-bestiario.jpg" width="520" height="924" loading="lazy"
-           alt="Capa do Bestiário: um minotauro rompendo uma parede de pedra, machado em mão">
-      <div class="corpo">
-        <p class="tomo">Livro II</p>
-        <h2>Bestiário</h2>
-        <p>Para o Mestre. A Escala de Kleos — onze degraus de Rumor a Cataclisma —, o passo a
-          passo de criação de criaturas, 38 delas do sátiro errante a Tifão, e as regras
-          para domar uma.</p>
-        <span class="abrir">Abrir o livro →</span>
+  <section class="secao">
+    <div class="bloco">
+      <div class="revela">
+        <span class="sobre">Como se joga</span>
+        <h2>Um d20 e uma decisão</h2>
+        <p>Role o dado de vinte lados, some <strong>atributo e proficiência</strong> e compare com o alvo. Três reservas seguram a aventura: <strong>PV, Vigor e Mana</strong>, cada uma voltando no seu ritmo.</p>
+        <div class="dados">
+          <svg class="d20" id="d20" viewBox="0 0 24 24" role="button" tabindex="0" aria-label="Rolar o d20"><path d="M12 2 21 7v10l-9 5-9-5V7zM12 2 7 14h10zM3 7l4 7-4 3M21 7l-4 7 4 3M7 14l5 8 5-8"/></svg>
+          <output id="resultado" aria-live="polite">20</output>
+          <span class="sobre">clique no dado</span>
+        </div>
       </div>
-    </a>
+      <div class="arte revela"><img src="imagens/arte/jog-combate.webp" width="900" height="600" loading="lazy" alt="Dois semideuses enfrentam uma serpente de três cabeças"></div>
+    </div>
+  </section>
 
-    <a class="livro" href="grimorio.html">
-      <img src="imagens/thumb-grimorio.jpg" width="520" height="924" loading="lazy"
-           alt="Capa do Grimório: Hécate de três faces em relevo dourado sobre couro verde">
-      <div class="corpo">
-        <p class="tomo">Livro III</p>
-        <h2>Grimório</h2>
-        <p>A Magia da Névoa. Qualquer um pode aprender — mas tudo que você cria
-          pode ser desfeito por quem se recusar a acreditar.</p>
-        <span class="abrir">Abrir o livro →</span>
+  <section class="secao">
+    <div class="bloco inv">
+      <div class="revela">
+        <span class="sobre">A Escala de Kleos</span>
+        <h2>Do Rumor ao Cataclisma</h2>
+        <p>Kleos mede o que a morte de uma criatura significa. E nem toda luta precisa terminar em morte: dá para <strong>poupar, provar e selar</strong> um vínculo com a fera.</p>
+        <ol class="escada">
+          <li style="--n:0"><b>1</b>Rumor</li><li style="--n:1"><b>2</b>Boato</li><li style="--n:2"><b>3</b>Conto</li><li style="--n:3"><b>4</b>Façanha</li><li style="--n:4"><b>5</b>Feito</li><li style="--n:5"><b>6</b>Canção</li><li style="--n:6"><b>7</b>Lenda</li><li style="--n:7"><b>8</b>Mito</li><li style="--n:8"><b>9</b>Epopeia</li><li style="--n:9"><b>10</b>Teomaquia</li><li style="--n:10"><b>11</b>Cataclisma</li>
+        </ol>
       </div>
-    </a>
+      <div class="arte revela"><img src="imagens/arte/bes-maiores.webp" width="900" height="600" loading="lazy" alt="Uma hidra enrolada numa ponte sobre a rodovia"></div>
+    </div>
+  </section>
 
-    <a class="livro" href="guia.html">
-      <img src="imagens/thumb-guia.jpg" width="520" height="780" loading="lazy"
-           alt="Capa do Guia do Mestre: pégaso dourado em medalhão sobre couro roxo">
-      <div class="corpo">
-        <p class="tomo">Livro IV</p>
-        <h2>Guia do Mestre</h2>
-        <p>Como conduzir, da one-shot à campanha longa: pedir testes, criar NPCs e histórias,
-          montar o Aliado que luta ao lado do grupo, quebrar portas, e por que o mortal ao
-          lado não vê o minotauro.</p>
-        <span class="abrir">Abrir o livro →</span>
+  <section class="secao">
+    <div class="bloco">
+      <div class="revela">
+        <span class="sobre">Para quem mestra</span>
+        <h2>Os mortais veem o que conseguem</h2>
+        <p>Da one-shot à campanha longa: como pedir testes, criar gente, montar investigação e combate, e explicar por que o mortal ao lado não vê o monstro.</p>
       </div>
-    </a>
+      <div class="arte revela"><img src="imagens/arte/gui-mortal.webp" width="900" height="600" loading="lazy" alt="Um ciclope de capa de chuva espera o ônibus numa avenida cheia"></div>
+    </div>
+  </section>
 
-    <a class="livro" href="ficha.html">
-      <img src="imagens/thumb-ficha.jpg" width="520" height="780" loading="lazy"
-           alt="Capa da Ficha do Herói: escudo de bronze com a cabeça da Medusa sobre couro preto">
-      <div class="corpo">
-        <p class="tomo">Livro V</p>
-        <h2>Ficha do Herói</h2>
-        <p>Preenche na tela, com abas para o herói e para a fera vinculada a ele, e sai em
-          PDF — a aba aberta decide qual folha é baixada. Não guarda nada: você preenche,
-          baixa e leva.</p>
-        <span class="abrir">Abrir a ficha →</span>
-      </div>
-    </a>
-  </div>
+  <section class="cta revela">
+    <h2>Pronto para descobrir de onde vem o seu sangue?</h2>
+    <a class="ler" href="livro-do-jogador.html">Abrir o Livro do Jogador</a>
+  </section>
 
-  <div class="oficina">
+  <div class="oficina revela">
     <h3>Como este sistema é feito</h3>
-    <p>Nenhum número entra no livro sem passar por um simulador. Ele calcula a
-      probabilidade exata do d20 e roda milhares de combates completos para medir se
-      uma escolha é de verdade — se a técnica que parece boa é sempre a certa, se a
-      classe defensiva realmente aguenta mais, se o desgaste de uma sequência de
-      brigas acumula.</p>
-    <p>Ele já me contrariou quatro vezes, e as quatro estão documentadas: a combinação
-      Ataque Feroz mais Ataque Pesado não tinha conserto numérico, bandos de inimigos
-      fracos valem menos que a soma e não mais, quem gasta mana compra escolha e não
-      dano bruto, e a Escala de Kleos estava errada em todos os níveis acima do
-      primeiro.</p>
-    <p><a class="linha" href="https://github.com/madeiragab/ascensao-dos-semideuses">Código,
-      rascunhos e simulador no GitHub →</a></p>
+    <p>Nenhum número entra no livro sem passar por um simulador. Ele calcula a probabilidade exata do d20 e roda milhares de combates completos para medir se uma escolha é de verdade.</p>
+    <p>Ele já me contrariou quatro vezes, e as quatro estão documentadas: a combinação Ataque Feroz mais Ataque Pesado não tinha conserto numérico, bandos de inimigos fracos valem menos que a soma e não mais, quem gasta mana compra escolha e não dano bruto, e a Escala de Kleos estava errada em todos os níveis acima do primeiro.</p>
+    <p><a class="linha" href="https://github.com/madeiragab/ascensao-dos-semideuses">Código, rascunhos e simulador no GitHub →</a></p>
   </div>
   <aside class="independencia" role="note">
     <strong>Projeto independente, não oficial e sem fins lucrativos.</strong>
@@ -254,8 +224,120 @@ footer a:hover { color: var(--bronze); }
 </main>
 
 <footer>
-  Ascensão dos Semideuses · versão 0.19.0 ·
+  Ascensão dos Semideuses · versão 0.20.0 ·
   <a href="https://madeiragab.github.io/">madeiragab</a>
 </footer>
+
+<script>
+const livros = [
+  ["Livro I","Livro do Jogador","jogador","livro-do-jogador.html","O d20, criação de personagem em sete etapas, combate e o motor completo de criação de habilidades.","Abrir o livro"],
+  ["Livro II","Bestiário","bestiario","bestiario.html","A Escala de Kleos, o passo a passo para criar criaturas, 38 delas do sátiro errante a Tifão, e as regras para domar uma.","Abrir o livro"],
+  ["Livro III","Grimório","grimorio","grimorio.html","A Magia da Névoa. Qualquer um pode aprender, mas tudo que você cria pode ser desfeito por quem se recusar a acreditar.","Abrir o livro"],
+  ["Livro IV","Guia do Mestre","guia","guia.html","Como conduzir, da one-shot à campanha longa: testes, NPCs, histórias e o Aliado que luta ao lado do grupo.","Abrir o livro"],
+  ["Livro V","Ficha do Herói","ficha","ficha.html","Preencha na tela, com abas para o herói e para a fera vinculada, e baixe em PDF. Nada fica guardado.","Abrir a ficha"]
+];
+const $ = id => document.getElementById(id), estante = $("estante"), pontos = $("pontos");
+let atual = 0;
+const els = livros.map(([num, nome, img], i) => {
+  const b = document.createElement("button");
+  b.className = "livro";
+  b.setAttribute("aria-label", `${num}: ${nome}`);
+  b.innerHTML = `<img src="imagens/thumb-${img}.jpg" width="520" height="780" alt="">`;
+  b.onclick = () => i === atual ? location.href = livros[i][3] : ir(i);
+  estante.appendChild(b);
+  const p = document.createElement("button");
+  p.setAttribute("aria-label", nome);
+  p.onclick = () => ir(i);
+  pontos.appendChild(p);
+  return b;
+});
+function ir(i) {
+  const n = livros.length;
+  atual = (i + n) % n;
+  const passo = Math.min(innerWidth * .2, 230);
+  els.forEach((el, j) => {
+    let d = j - atual;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    const a = Math.abs(d);
+    el.style.transform = `translateX(${d * passo}px) translateZ(${-a * 120}px) rotateY(${-d * 28}deg) scale(${a ? .86 : 1})`;
+    el.style.zIndex = 20 - a;
+    el.style.opacity = 1 - a * .22;
+    el.style.filter = a ? `brightness(${1 - a * .25})` : "none";
+    el.classList.toggle("ativo", !a);
+    el.tabIndex = a ? -1 : 0;
+  });
+  [...pontos.children].forEach((p, j) => p.setAttribute("aria-current", j === atual));
+  const [num, nome, , url, desc, botao] = livros[atual];
+  $("painel").innerHTML = `<span class="sobre">${num}</span><h2>${nome}</h2><p>${desc}</p><a class="ler" href="${url}">${botao}</a>`;
+  $("painel").style.animation = "none"; $("painel").offsetHeight; $("painel").style.animation = "";
+}
+$("ant").onclick = () => ir(atual - 1);
+$("prox").onclick = () => ir(atual + 1);
+addEventListener("keydown", e => { if (e.key === "ArrowLeft") ir(atual - 1); if (e.key === "ArrowRight") ir(atual + 1); });
+let x0 = null, arrastou = false;
+estante.addEventListener("pointerdown", e => { x0 = e.clientX; arrastou = false; });
+addEventListener("pointerup", e => {
+  if (x0 !== null && Math.abs(e.clientX - x0) > 40) { arrastou = true; ir(atual + (e.clientX < x0 ? 1 : -1)); }
+  x0 = null;
+});
+// arrastar não pode abrir o livro que ficou embaixo do dedo
+estante.addEventListener("click", e => { if (arrastou) { e.stopPropagation(); arrastou = false; } }, true);
+estante.addEventListener("dragstart", e => e.preventDefault());
+addEventListener("resize", () => ir(atual));
+ir(0);
+
+// título letra a letra (cada palavra continua inteira)
+const h1 = document.querySelector("h1");
+h1.setAttribute("aria-label", h1.textContent);
+let k = 0;
+for (const s of h1.children) s.innerHTML = s.textContent.split(" ").map(p => `<b style="white-space:nowrap;display:inline-block">${[...p].map(c => `<i class="l" aria-hidden="true" style="font-style:normal;animation-delay:${(.2 + k++ * .045).toFixed(3)}s">${c}</i>`).join("")}</b>`).join(" ");
+
+const d20 = $("d20");
+const rolar = () => { $("resultado").value = 1 + Math.floor(Math.random() * 20); d20.classList.remove("rolando"); d20.getBoundingClientRect(); d20.classList.add("rolando"); };
+d20.addEventListener("click", rolar);
+d20.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rolar(); } });
+
+// revelar ao rolar; os números contam na primeira vez
+function conta(b) {
+  const fim = +b.textContent, t0 = performance.now();
+  const passo = t => { const p = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target.parentElement.classList.contains("bloco") ? e.target.parentElement : null;
+  (el ? [...el.children] : [e.target]).forEach(x => x.classList.add("visivel"));
+  obs.unobserve(e.target);
+  if (e.target.classList.contains("numeros")) e.target.querySelectorAll("b").forEach(conta);
+}), {threshold: .12});
+document.querySelectorAll(".revela").forEach(el => obs.observe(el));
+
+addEventListener("scroll", () => {
+  $("progresso").style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+}, {passive: true});
+
+// brasas subindo
+const cv = $("brasas"), ctx = cv.getContext("2d");
+let W, H, faiscas = [];
+const nova = y => ({x: Math.random() * W, y: y ?? H + 10, r: .6 + Math.random() * 2.2, v: .15 + Math.random() * .5, f: Math.random() * 6.3});
+function tamanho() {
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  faiscas = Array.from({length: Math.round(Math.min(70, W * H / 17000))}, () => nova(Math.random() * H));
+}
+function quadro(t) {
+  ctx.clearRect(0, 0, W, H);
+  faiscas.forEach((s, i) => {
+    s.y -= s.v; s.x += Math.sin(t / 1400 + s.f) * .25;
+    if (s.y < -10) faiscas[i] = nova();
+    ctx.fillStyle = `rgba(247,${120 + s.r * 40 | 0},60,${.25 + .3 * Math.abs(Math.sin(t / 700 + s.f))})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.3); ctx.fill();
+  });
+  requestAnimationFrame(quadro);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  tamanho(); addEventListener("resize", tamanho); requestAnimationFrame(quadro);
+}
+</script>
 </body>
 </html>

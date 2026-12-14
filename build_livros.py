@@ -23,6 +23,8 @@ import re
 import sys
 import unicodedata
 
+from enfeites import CSS as CSS_ENFEITES, enfeitar
+
 RAIZ = pathlib.Path(__file__).parent
 TEMPLATE = RAIZ / "template"
 BUILD = RAIZ / ".build"
@@ -458,6 +460,7 @@ def montar(template_nome: str, saida_nome: str, css: str,
     faltando = re.findall(r"\{\{[A-Z_]+\}\}", s)
     if faltando:
         raise SystemExit(f"{saida_nome}: marcadores não substituídos: {set(faltando)}")
+    s = enfeitar(s, saida_nome)
     s = envelopar(s, descricao, saida_nome)
     s = carimbar_versao(s, *versao_do_changelog())
     (RAIZ / saida_nome).write_text(s, encoding="utf-8")
@@ -497,7 +500,7 @@ def atualizar_readme(versao: str, data: str) -> None:
 
 
 def main() -> None:
-    css = (TEMPLATE / "livro.css").read_text(encoding="utf-8")
+    css = (TEMPLATE / "livro.css").read_text(encoding="utf-8") + CSS_ENFEITES
     versao, data = versao_do_changelog()
     print(f"montando a versão {versao} ({data}):")
 
