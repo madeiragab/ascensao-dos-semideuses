@@ -19,6 +19,7 @@ revisão.
 - Tabelas redesenhadas; cada item vira um cartão.
 - Cartões e ícones também em parentes, condições, perícias, atributos, Vias, criaturas e perigos.
 - Corrige o Grimório, que saía com o texto repetido três vezes.
+- Animação de abertura no site.
 - Nenhuma regra mudou.
 
 ## [0.19.0] - 2026-09-26

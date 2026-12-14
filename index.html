@@ -39,7 +39,6 @@ h1 .l{display:inline-block;animation:letra .7s cubic-bezier(.2,.8,.2,1) both}
 h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
 @keyframes letra{from{opacity:0;transform:translateY(34px) rotate(8deg);filter:blur(6px)}}
 .lema{max-width:560px;margin:14px auto 0;color:var(--suave);font-style:italic;animation:sobe 1s ease .9s both}
-@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
 
 /* ---------- estante ---------- */
 .estante{--l:clamp(190px,27vw,280px);position:relative;height:calc(var(--l)*1.5 + 40px);max-width:1100px;margin:20px auto 0;perspective:1300px;touch-action:pan-y;animation:sobe 1s ease 1.1s both}
@@ -123,11 +122,44 @@ footer a{color:var(--bronze)}
   *,*::before,*::after{animation:none!important;transition-property:opacity!important}
   .revela,.escada li{transform:none}
   #brasas{display:none}}
+/* ---------- abertura: o selo acende e os portões se abrem ---------- */
+.abertura{position:fixed;inset:0;z-index:200;cursor:pointer;overflow:hidden;animation:some 0s 3.2s forwards}
+.abertura i{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(circle at var(--x) 50%,#3a1d12,#100D0C 60%);animation:portao 1s cubic-bezier(.7,0,.2,1) 2.2s forwards}
+.abertura i::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(#0000,var(--ouro),#0000);box-shadow:0 0 30px 6px #e8632c99;opacity:0;animation:acende .5s 1.7s forwards}
+.abertura i:first-child{left:0;--x:100%;--vai:-101%}.abertura i:first-child::after{right:0}
+.abertura i:nth-child(2){right:0;--x:0%;--vai:101%}.abertura i:nth-child(2)::after{left:0}
+.abertura div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;animation:estoura .7s ease-in 1.9s forwards}
+.abertura svg{width:min(46vw,210px);height:auto;overflow:visible;fill:none;filter:drop-shadow(0 0 16px #e8632c)}
+.abertura svg *{stroke-dasharray:300;stroke-dashoffset:300;animation:risca 1.3s cubic-bezier(.6,0,.3,1) forwards}
+.abertura svg .b{animation-delay:.35s}
+.abertura svg circle{stroke:none;fill:#F7C77E;opacity:0;animation:acende .3s 1.2s forwards}
+.abertura svg .anel{fill:none;stroke:#F7C77E;stroke-dasharray:none;stroke-width:1;transform-origin:50px 50px;animation:anel 1s ease-out 1.3s forwards}
+.abertura b{margin-top:22px;font:700 clamp(15px,3.6vw,22px) var(--titulo);letter-spacing:.35em;text-transform:uppercase;color:var(--ouro);opacity:0;animation:sobe .6s .8s forwards}
+.abertura div::before{content:"";position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(#f7c77e1f 0 4deg,#0000 4deg 18deg);-webkit-mask:radial-gradient(#000,#0000 55%);mask:radial-gradient(#000,#0000 55%);opacity:0;animation:acende 1s .7s forwards,gira 14s linear infinite}
+@keyframes risca{to{stroke-dashoffset:0}}
+@keyframes acende{to{opacity:1}}
+@keyframes anel{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(3.4)}}
+@keyframes gira{to{rotate:360deg}}
+@keyframes estoura{to{opacity:0;transform:scale(1.7);filter:blur(8px)}}
+@keyframes portao{to{transform:translateX(var(--vai))}}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes some{to{visibility:hidden}}
+/* a página só começa a se mexer quando os portões abrem */
+.abrindo header *,.abrindo .estante,.abrindo .estante *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.abertura{display:none}}
 </style>
 <noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
 <body>
 <div class="ceu" aria-hidden="true"></div>
+<div class="abertura" id="abertura" aria-hidden="true">
+  <i></i><i></i>
+  <div>
+    <svg viewBox="0 0 100 100"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#C49A5C" stroke-width="1.6"/><path class="b" d="M50 26 L62 50 L50 74 L38 50 Z" stroke="#F7C77E" stroke-width="1.5"/><circle cx="50" cy="50" r="4"/><circle class="anel" cx="50" cy="50" r="30"/></svg>
+    <b>Ascensão dos Semideuses</b>
+  </div>
+</div>
 <canvas id="brasas" aria-hidden="true"></canvas>
 <div id="progresso" aria-hidden="true"></div>
 <header>
@@ -246,6 +278,16 @@ footer a{color:var(--bronze)}
 </footer>
 
 <script>
+// abertura: clique ou tecla pula; some sozinha mesmo sem isto
+const abertura = $id("abertura"), raiz = document.documentElement;
+function $id(i) { return document.getElementById(i); }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  raiz.classList.add("abrindo");
+  const solta = () => raiz.classList.remove("abrindo"), pula = () => { abertura.remove(); solta(); };
+  setTimeout(solta, 2300);
+  abertura.addEventListener("click", pula);
+  addEventListener("keydown", pula, {once: true});
+}
 const livros = [
   ["Livro I","Livro do Jogador","jogador","livro-do-jogador.html","O d20, criação de personagem em sete etapas, combate e o motor completo de criação de habilidades.","Abrir o livro"],
   ["Livro II","Bestiário","bestiario","bestiario.html","A Escala de Kleos, o passo a passo para criar criaturas, 38 delas do sátiro errante a Tifão, e as regras para domar uma.","Abrir o livro"],
