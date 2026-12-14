@@ -13,6 +13,7 @@ revisão.
 - Diagramas de regras que já existiam: a rolagem, os três recursos, as sete etapas, o turno, a Escala de Kleos, a doma, a Descrença e o tamanho da campanha.
 - Capas novas nos cinco livros; a do Guia do Mestre corrige "Ascenção" para "Ascensão".
 - Página inicial nova, animada, com as capas em carrossel.
+- Site com fundo cósmico animado e pinturas próprias.
 - Nenhuma regra mudou.
 
 ## [0.19.0] - 2026-09-26

@@ -16,9 +16,13 @@
   --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 20%,#33201a 0%,#140f0d 55%,#0a0807 100%);color:var(--texto);
+body{margin:0;background:#070512;color:var(--texto);
   font:17px/1.65 Charter,"Sitka Text",Georgia,serif;overflow-x:hidden}
 #brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ceu{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ceu::before{content:"";position:absolute;inset:-4%;background:url(imagens/site/fundo.webp) center/cover;animation:deriva 40s ease-in-out infinite alternate}
+.ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#07051233,#070512b3 75%),linear-gradient(#0000 40%,#070512cc)}
+@keyframes deriva{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
 #progresso{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brasa),var(--ouro));transform-origin:0 50%;transform:scaleX(0);z-index:100}
 header,main,footer{position:relative;z-index:1}
 
@@ -28,6 +32,7 @@ header{text-align:center;padding:44px 16px 4px}
 .selo circle{animation:pulsa 2.4s ease-in-out infinite}
 @keyframes traca{from{stroke-dashoffset:280}}
 @keyframes pulsa{50%{opacity:.35}}
+header p,.painel{text-shadow:0 2px 10px #000}
 h1{margin:0;font:700 clamp(30px,7.4vw,76px)/1 var(--titulo);text-transform:uppercase;letter-spacing:.02em;color:var(--ouro);text-shadow:0 0 44px #e8632c66}
 h1 span{display:block}
 h1 .l{display:inline-block;animation:letra .7s cubic-bezier(.2,.8,.2,1) both}
@@ -76,14 +81,16 @@ h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
 .centro{text-align:center;max-width:700px;margin:0 auto}
 .centro h2::after{margin-inline:auto;transform-origin:50% 50%}
 .pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
-.pilar{background:#c49a5c0d;border:1px solid #c49a5c33;border-top:3px solid var(--brasa);border-radius:4px;padding:20px;transition:opacity .8s,transform .35s,border-color .3s}
+.pilar{background:#0d0a1fcc;border:1px solid #c49a5c33;border-top:3px solid var(--brasa);border-radius:4px;padding:20px;transition:opacity .8s,transform .35s,border-color .3s}
 .pilar.visivel:hover{transform:translateY(-5px);border-color:#c49a5c99}
 .pilar h3{margin:0 0 .3em;font:700 21px/1.2 var(--titulo);color:var(--ouro)}
 .pilar p{margin:0;font-size:15.5px}
 .bloco{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .bloco.inv .arte{order:-1}
-.arte img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px #f6f0e238);animation:boia 6s ease-in-out infinite}
-@keyframes boia{50%{transform:translateY(-12px)}}
+.arte{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px #000d,0 0 40px #7b5cff30}
+.arte img{display:block;width:100%;height:auto;transition:transform 7s ease}
+.arte:hover img{transform:scale(1.08)}
+.arte::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px #f7c77e66,inset 0 0 60px #07051299;pointer-events:none}
 .d20{width:84px;height:84px;fill:none;stroke:var(--ouro);stroke-width:1.4;stroke-linejoin:round;cursor:pointer}
 .d20:focus{outline:none}.d20:focus-visible{outline:3px solid var(--ouro);outline-offset:5px}
 .d20.rolando{animation:rola .8s cubic-bezier(.3,1.3,.5,1)}
@@ -95,14 +102,14 @@ h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
   transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--n)*70ms)}
 .visivel .escada li{transform:scaleX(1)}
 .escada b{min-width:1.5em;color:var(--ouro)}
-.cta{text-align:center;padding:80px 20px 50px;background:linear-gradient(#0000,#e8632c22)}
+.cta{text-align:center;padding:130px 20px;max-width:1100px;margin:40px auto;border-radius:8px;background:linear-gradient(#07051255,#070512aa),url(imagens/site/cta.webp) center/cover;box-shadow:0 0 60px #7b5cff33,inset 0 0 0 1px #f7c77e55;text-shadow:0 2px 14px #000}
 .cta h2{font:700 clamp(28px,4.6vw,44px)/1.1 var(--titulo);margin:0 0 .7em}
 .cta .ler{animation:brilha 2.4s ease-in-out infinite}
 @keyframes brilha{50%{box-shadow:0 0 0 8px #e8632c22,0 10px 30px #e8632c88}}
-.oficina{max-width:700px;margin:0 auto;padding:40px 20px;font-size:15px;color:var(--suave)}
+.oficina{background:#0d0a1fcc;border-radius:8px;max-width:700px;margin:0 auto;padding:40px 20px;font-size:15px;color:var(--suave)}
 .oficina h3{font:12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
 a.linha{color:var(--brasa)}
-.independencia{max-width:760px;margin:0 auto 24px;padding:14px 18px;border:1px solid #c49a5c33;font:13px/1.55 var(--sans);text-align:center;color:var(--suave)}
+.independencia{background:#0d0a1fcc;max-width:760px;margin:0 auto 24px;padding:14px 18px;border:1px solid #c49a5c33;font:13px/1.55 var(--sans);text-align:center;color:var(--suave)}
 .independencia strong{color:var(--bronze)}
 footer{padding:22px 18px 30px;text-align:center;font:12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A7C69}
 footer a{color:var(--bronze)}
@@ -119,6 +126,7 @@ footer a{color:var(--bronze)}
 <noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
 <body>
+<div class="ceu" aria-hidden="true"></div>
 <canvas id="brasas" aria-hidden="true"></canvas>
 <div id="progresso" aria-hidden="true"></div>
 <header>
@@ -175,7 +183,7 @@ footer a{color:var(--bronze)}
           <span class="sobre">clique no dado</span>
         </div>
       </div>
-      <div class="arte revela"><img src="imagens/arte/jog-combate.webp" width="900" height="600" loading="lazy" alt="Dois semideuses enfrentam uma serpente de três cabeças"></div>
+      <div class="arte revela"><img src="imagens/site/heroi.webp" width="1200" height="800" loading="lazy" alt="Um semideus ergue uma espada de bronze enquanto um deus feito de estrelas estende a mão"></div>
     </div>
   </section>
 
@@ -189,7 +197,7 @@ footer a{color:var(--bronze)}
           <li style="--n:0"><b>1</b>Rumor</li><li style="--n:1"><b>2</b>Boato</li><li style="--n:2"><b>3</b>Conto</li><li style="--n:3"><b>4</b>Façanha</li><li style="--n:4"><b>5</b>Feito</li><li style="--n:5"><b>6</b>Canção</li><li style="--n:6"><b>7</b>Lenda</li><li style="--n:7"><b>8</b>Mito</li><li style="--n:8"><b>9</b>Epopeia</li><li style="--n:9"><b>10</b>Teomaquia</li><li style="--n:10"><b>11</b>Cataclisma</li>
         </ol>
       </div>
-      <div class="arte revela"><img src="imagens/arte/bes-maiores.webp" width="900" height="600" loading="lazy" alt="Uma hidra enrolada numa ponte sobre a rodovia"></div>
+      <div class="arte revela"><img src="imagens/site/kleos.webp" width="1200" height="800" loading="lazy" alt="Heróis saltam dos telhados contra um titã de tempestade e estrelas"></div>
     </div>
   </section>
 
@@ -200,7 +208,7 @@ footer a{color:var(--bronze)}
         <h2>Os mortais veem o que conseguem</h2>
         <p>Da one-shot à campanha longa: como pedir testes, criar gente, montar investigação e combate, e explicar por que o mortal ao lado não vê o monstro.</p>
       </div>
-      <div class="arte revela"><img src="imagens/arte/gui-mortal.webp" width="900" height="600" loading="lazy" alt="Um ciclope de capa de chuva espera o ônibus numa avenida cheia"></div>
+      <div class="arte revela"><img src="imagens/site/mortais.webp" width="1200" height="800" loading="lazy" alt="Uma semideusa enfrenta um minotauro numa avenida enquanto os mortais olham o celular"></div>
     </div>
   </section>
 
@@ -317,22 +325,32 @@ addEventListener("scroll", () => {
   $("progresso").style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
 }, {passive: true});
 
-// brasas subindo
+// céu: estrelas que piscam, brasas douradas subindo e um cometa de vez em quando
 const cv = $("brasas"), ctx = cv.getContext("2d");
-let W, H, faiscas = [];
-const nova = y => ({x: Math.random() * W, y: y ?? H + 10, r: .6 + Math.random() * 2.2, v: .15 + Math.random() * .5, f: Math.random() * 6.3});
+let W, H, estrelas = [], faiscas = [], cometa = null, proximo = 1200;
+const nova = y => ({x: Math.random() * W, y: y ?? H + 10, r: .7 + Math.random() * 1.8, v: .15 + Math.random() * .45, f: Math.random() * 6.3});
 function tamanho() {
   W = cv.width = innerWidth; H = cv.height = innerHeight;
-  faiscas = Array.from({length: Math.round(Math.min(70, W * H / 17000))}, () => nova(Math.random() * H));
+  estrelas = Array.from({length: Math.round(Math.min(220, W * H / 6000))}, () => nova(Math.random() * H));
+  faiscas = Array.from({length: Math.round(Math.min(40, W * H / 30000))}, () => nova(Math.random() * H));
 }
+const ponto = (x, y, r, cor) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); };
 function quadro(t) {
   ctx.clearRect(0, 0, W, H);
+  for (const s of estrelas) ponto(s.x, s.y, s.r * .6, `rgba(225,230,255,${.15 + .75 * Math.abs(Math.sin(t / (600 + s.v * 2000) + s.f))})`);
   faiscas.forEach((s, i) => {
     s.y -= s.v; s.x += Math.sin(t / 1400 + s.f) * .25;
     if (s.y < -10) faiscas[i] = nova();
-    ctx.fillStyle = `rgba(247,${120 + s.r * 40 | 0},60,${.25 + .3 * Math.abs(Math.sin(t / 700 + s.f))})`;
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.3); ctx.fill();
+    ponto(s.x, s.y, s.r, `rgba(247,${150 + s.r * 40 | 0},80,.55)`);
   });
+  if (!cometa && t > proximo) cometa = {x: Math.random() * W * .7, y: Math.random() * H * .4, t};
+  if (cometa) {
+    const p = (t - cometa.t) / 1100, x = cometa.x + p * 420, y = cometa.y + p * 190;
+    const g = ctx.createLinearGradient(x - 140, y - 63, x, y);
+    g.addColorStop(0, "rgba(247,199,126,0)"); g.addColorStop(1, `rgba(255,244,220,${Math.sin(Math.PI * Math.min(p, 1))})`);
+    ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 140, y - 63); ctx.lineTo(x, y); ctx.stroke();
+    if (p >= 1) { cometa = null; proximo = t + 2000 + Math.random() * 4000; }
+  }
   requestAnimationFrame(quadro);
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
