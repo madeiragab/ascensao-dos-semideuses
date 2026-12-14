@@ -5,6 +5,8 @@ Os diagramas repetem números que já estão no texto: mudou a regra, mude aqui.
 import pathlib
 import re
 
+from icones_itens import nos_titulos, por_nas_tabelas
+
 RAIZ = pathlib.Path(__file__).parent
 
 # ---- ícones (traço, 24x24, cor do tema) -----------------------------------
@@ -124,6 +126,39 @@ ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
 ol.escada{list-style:none;margin:0;padding:0}
 ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
 ol.escada b{min-width:1.6em}
+/* tabelas comuns: moldura, faixa de título e linhas alternadas */
+.capitulo table:not([data-cartas]){border-collapse:separate;border-spacing:0;border:1px solid var(--borda-forte);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.capitulo table:not([data-cartas]) th{background:linear-gradient(180deg,#8f2e12,#6b210d);color:#fbe3b4;padding:.65rem .75rem;border-bottom:2px solid var(--bronze)}
+.capitulo table:not([data-cartas]) td{padding:.55rem .75rem}
+.capitulo table:not([data-cartas]) tbody tr:nth-child(even){background:var(--acento-fraco)}
+.capitulo table:not([data-cartas]) tbody tr:last-child td{border-bottom:0}
+/* itens: um quadrinho para cada */
+table[data-cartas],table[data-cartas] tbody{display:block;width:100%}
+table[data-cartas] thead{display:none}
+table[data-cartas] tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.8rem}
+table[data-cartas] tr{display:flex;flex-direction:column;padding:.9rem .8rem .7rem;border:1px solid var(--borda-forte);border-radius:14px;background:linear-gradient(180deg,var(--acento-fraco),transparent 55%);box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 4px var(--borda),0 6px 16px rgba(0,0,0,.14);break-inside:avoid;transition:transform .2s,border-color .2s}
+table[data-cartas] tr:hover{transform:translateY(-4px);border-color:var(--acento)}
+table[data-cartas] td{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.22rem 0;border:0;border-top:1px dashed var(--borda);text-align:right;font:.8rem/1.35 var(--sans);overflow-wrap:normal}
+table[data-cartas] td::before{content:attr(data-l);font:700 .6rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave);text-align:left}
+table[data-cartas] td[data-longo]{display:block;text-align:left}
+table[data-cartas] td[data-longo]::before{display:block;margin-bottom:.1rem}
+table[data-cartas] td:first-child{display:block;border:0;text-align:center;font:700 1rem/1.25 var(--serifa-titulo);padding-bottom:.6rem}
+table[data-cartas] td:first-child::before{display:none}
+svg.item{display:block;width:4.2rem;height:4.2rem;margin:0 auto .5rem;padding:.6rem;border-radius:14px;border:2px solid var(--bronze);background:radial-gradient(circle at 50% 35%,#3a1d12,#17100d);fill:#f2b765}
+/* o que o item faz, antes de tudo */
+table[data-cartas] td:first-child{order:-2}
+table[data-cartas] td:nth-child(n){width:auto}
+table[data-cartas] td[data-efeito]{order:-1;display:block;text-align:left;margin-bottom:.5rem;padding:.6rem .65rem;border:1px solid var(--bronze);border-left:4px solid var(--acento);border-radius:8px;background:var(--acento-fraco);font-size:.86rem}
+table[data-cartas] td[data-efeito]::before{display:block;margin-bottom:.25rem;color:var(--acento)}
+table[data-cartas] td[data-efeito] .k{color:var(--acento);font-weight:800}
+.selos{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.35rem}
+.selo{padding:.2rem .5rem;border-radius:99px;font:800 .76rem/1.3 var(--sans);color:#fff}
+.selo.pv{background:#b32d25}.selo.sp{background:#8a5a0c}.selo.mp{background:#35539e}.selo.cura{background:#24693f}.selo.def{background:#44596a}.selo.atk{background:#9c3d14}.selo.mov{background:#5b4a8a}
+table[data-cartas] td[data-l="Dano"],table[data-cartas] td[data-l="DEF"]{order:-1;justify-content:center;align-items:center;margin-bottom:.45rem;padding:.35rem;border:0;border-radius:8px;background:#9c3d14;color:#fff;font:800 1.25rem var(--sans)}
+table[data-cartas] td[data-l="DEF"]{background:#44596a}
+table[data-cartas] td[data-l="Dano"]::before,table[data-cartas] td[data-l="DEF"]::before{color:#ffe7c2}
+svg.brasao{width:2.6rem;height:2.6rem;margin-right:.6rem;padding:.35rem;vertical-align:-.8rem;border-radius:10px;border:2px solid var(--bronze);background:radial-gradient(circle at 50% 35%,#3a1d12,#17100d);fill:#f2b765}
+.credito{text-align:center;font-size:.75em;color:var(--texto-suave);padding:0 1rem}
 """
 
 
@@ -132,6 +167,10 @@ CLASSES = [
     ("Furioso", "cls-furioso", "Uma furiosa salta girando um machado de duas lâminas"),
     ("Oráculo", "cls-oraculo", "Um oráculo segura uma tigela de luz cercado por fios dourados"),
 ]
+
+
+CREDITO = ('<p class="credito">Ícones: <a href="https://game-icons.net">game-icons.net</a> '
+           '(Lorc, Delapouite e outros), CC BY 3.0.</p>')
 
 
 def enfeitar(html, pagina):
@@ -151,7 +190,7 @@ def enfeitar(html, pagina):
         usados.add(k)
         nome, blocos = itens[k]
         # abertura escrita à mão: <h2/> <p>subtítulo</p> </div> — os blocos vão depois dela
-        ab = re.compile(r"\s*<p>.*?</p>\s*</div>", re.S).match(html, m.end())
+        ab = re.compile(r"\s*<p>(?:(?!</p>).)*</p>\s*</div>", re.S).match(html, m.end())
         corte = ab.end() if ab else m.end()
         saida += [html[fim:m.start()], m.group(1), icone(nome), m.group(2), "</h2>",
                   html[m.end():corte], blocos]
@@ -161,7 +200,12 @@ def enfeitar(html, pagina):
     if faltam:
         raise SystemExit(f"{pagina}: títulos não encontrados para enfeitar: {sorted(faltam)}")
     final = "".join(saida)
+    if pagina != "ficha.html":
+        final = nos_titulos(por_nas_tabelas(final, exigir=pagina == "livro-do-jogador.html"))
+        if pagina != "livro-do-jogador.html" and ('<svg class="item"' in final or '<svg class="brasao"' in final):
+            final += CREDITO
     if pagina == "livro-do-jogador.html":
+        final += CREDITO
         for nome, arq, alt in CLASSES:
             final, n = re.subn(rf'(>{nome}</h3>\s*</div>)',
                                lambda m: m.group(1) + arte(arq, alt, ""), final, count=1)
