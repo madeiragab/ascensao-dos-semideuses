@@ -49,7 +49,8 @@ def arte(nome, alt, legenda):
     if not (RAIZ / "imagens" / "arte" / f"{nome}.webp").exists():
         return ""
     return (f'<figure class="arte"><img src="imagens/arte/{nome}.webp" width="900" height="600" '
-            f'loading="lazy" alt="{alt}"><figcaption>{legenda}</figcaption></figure>')
+            f'loading="lazy" alt="{alt}">'
+            + (f'<figcaption>{legenda}</figcaption>' if legenda else "") + '</figure>')
 
 
 # ---- o que entra depois de cada título ------------------------------------
@@ -123,9 +124,14 @@ ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
 ol.escada{list-style:none;margin:0;padding:0}
 ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
 ol.escada b{min-width:1.6em}
-html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
-@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
 """
+
+
+CLASSES = [
+    ("Guardião", "cls-guardiao", "Uma guardiã finca o escudo de bronze diante de um amigo"),
+    ("Furioso", "cls-furioso", "Uma furiosa salta girando um machado de duas lâminas"),
+    ("Oráculo", "cls-oraculo", "Um oráculo segura uma tigela de luz cercado por fios dourados"),
+]
 
 
 def enfeitar(html, pagina):
@@ -154,4 +160,11 @@ def enfeitar(html, pagina):
     faltam = set(itens) - usados
     if faltam:
         raise SystemExit(f"{pagina}: títulos não encontrados para enfeitar: {sorted(faltam)}")
-    return "".join(saida)
+    final = "".join(saida)
+    if pagina == "livro-do-jogador.html":
+        for nome, arq, alt in CLASSES:
+            final, n = re.subn(rf'(>{nome}</h3>\s*</div>)',
+                               lambda m: m.group(1) + arte(arq, alt, ""), final, count=1)
+            if not n:
+                raise SystemExit(f"{pagina}: classe {nome} não encontrada")
+    return final
