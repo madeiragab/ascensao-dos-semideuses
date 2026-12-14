@@ -114,6 +114,37 @@ ICONES = {
 }
 
 
+EFEITOS = {"Efeito", "Para quê", "O que faz", "Regra", "Na prática"}
+
+# os selos só repetem o que o texto do item já diz: (cor, padrão, rótulo)
+SELOS = [
+    ("pv", r"recupere (\d+d\d+(?: \+ Proficiência)?) PV", r"Recupera \1 PV"),
+    ("pv", r"recupere metade dos PV máximos", "Recupera metade dos PV"),
+    ("pv", r"Tratamentos curam (\d+d\d+)", r"Tratamento cura \1 PV"),
+    ("pv", r"(?:retorna|acorda) com (1 PV|metade dos PV)", r"Volta com \1"),
+    ("sp", r"recuperam SP igual à Proficiência", "Aliados recuperam SP = Proficiência"),
+    ("mp", r"custa (\d+) a menos", r"Sustentar: custo −\1"),
+    ("cura", r"encerr(?:a|am|e) (?!Fora)([^;,.]+(?: ou [^;,.]+|, [A-ZÁÉÍÓÚ]\w+)*)", r"Tira \1"),
+    ("def", r"\+(\d+) (?:de )?DEF", r"DEF +\1"),
+    ("atk", r"\+(\d+) (?:em|nas rolagens de) ataque e dano", r"Ataque e dano +\1"),
+    ("atk", r"causa (\d+d\d+(?: \+ DIV)?)", r"Dano \1"),
+    ("mov", r"\+(\d+ m) de movimento", r"Movimento +\1"),
+    ("mov", r"voo (\d+ m)", r"Voo \1"),
+]
+
+
+def destacar(conteudo):
+    texto = html.unescape(re.sub(r"<[^>]+>", "", conteudo))
+    selos = ""
+    for cor, padrao, rotulo in SELOS:
+        m = re.search(padrao, texto)
+        if m:
+            selos += f'<span class="selo {cor}">{html.escape(m.expand(rotulo))}</span>'
+    corpo = re.sub(r"(?<![\w>])(\+\d+(?: m)?|\d+d\d+(?: \+ (?:Proficiência|DIV))?(?: PV)?|\d+ PV|metade dos PV|Vantagem|Desvantagem)(?![\w<])",
+                   r'<b class="k">\1</b>', conteudo)
+    return (f'<div class="selos">{selos}</div>' if selos else "") + f"<div>{corpo}</div>"
+
+
 def por_nas_tabelas(pagina):
     """Põe o desenho antes do nome, na primeira célula de cada linha de item."""
     usados = set()
@@ -146,7 +177,10 @@ def por_nas_tabelas(pagina):
                 n[0] += 1
                 rotulo = html.escape(colunas[i]) if i < len(colunas) else ""
                 longo = " data-longo" if i and len(limpo(c.group(2))) > 26 else ""
-                return f'<td{c.group(1)} data-l="{rotulo}"{longo}>{c.group(2)}</td>'
+                corpo = c.group(2)
+                if i and i < len(colunas) and colunas[i] in EFEITOS:
+                    longo, corpo = " data-efeito", destacar(corpo)
+                return f'<td{c.group(1)} data-l="{rotulo}"{longo}>{corpo}</td>'
             return re.sub(r"<td\b([^>]*)>(.*?)</td>", td, r.group(0), flags=re.S)
 
         cabeca, sep, resto = novo.partition("</thead>")
