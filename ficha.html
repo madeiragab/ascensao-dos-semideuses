@@ -943,6 +943,22 @@ pre.bloco-codigo {
   }
 }
 
+/* ---- enfeites: ícones, artes e diagramas ---- */
+svg.ico{width:.9em;height:.9em;margin-right:.45em;vertical-align:-.06em;fill:none;stroke:var(--acento);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+figure.arte{margin:1.6rem auto;text-align:center;break-inside:avoid}
+figure.arte img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
+figure.arte figcaption,figure.diag figcaption{margin-top:.5rem;font-style:italic;font-size:.85em;color:var(--texto-suave);text-align:center}
+figure.diag{margin:1.4rem 0;break-inside:avoid}
+ol.fluxo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;margin:0;padding:0}
+ol.fluxo li{flex:1 1 7rem;max-width:11rem;margin:0;padding:.55rem .6rem;text-align:center;border:1px solid var(--borda-forte);border-top:3px solid var(--acento);border-radius:6px;background:var(--acento-fraco)}
+ol.fluxo b,ol.escada b{display:block;font-family:var(--serifa-titulo)}
+ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
+ol.escada{list-style:none;margin:0;padding:0}
+ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
+ol.escada b{min-width:1.6em}
+html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
+@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
+
 
 /* ============================================================
    FICHA DO HERÓI — paleta própria: couro preto e ouro velho
@@ -1926,7 +1942,7 @@ Sem comando ela não ataca: acompanha, se defende, usa a própria reação."></t
   exigiria carregar uma biblioteca de fora, e esta página é feita para funcionar
   sozinha. A impressão do navegador faz melhor: texto de verdade, acentos certos, e
   você escolhe o tamanho do papel.</p>
-  <p class="versao-do-livro">Versão <strong>0.19.0</strong> · 26/09/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
+  <p class="versao-do-livro">Versão <strong>0.20.0</strong> · 14/12/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
 </footer>
 
 </div><!-- /mancha -->
@@ -2101,7 +2117,7 @@ Sem comando ela não ataca: acompanha, se defende, usa a própria reação."></t
   <section class="pdf-pagina">
     <header class="pdf-cabecalho">
       <div class="pdf-moldura" id="printMoldura"><img class="pdf-retrato" id="printRetrato" alt=""></div>
-      <div><h1 id="printNome">Herói sem nome</h1><p id="printSubtitulo">Ascensão dos Semideuses · Ficha do Herói · v0.19.0</p></div>
+      <div><h1 id="printNome">Herói sem nome</h1><p id="printSubtitulo">Ascensão dos Semideuses · Ficha do Herói · v0.20.0</p></div>
     </header>
     <div class="pdf-grade">
       <div class="pdf-bloco span-12"><h2>Identidade</h2><div class="pdf-grade">

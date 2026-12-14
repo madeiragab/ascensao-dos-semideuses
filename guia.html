@@ -943,6 +943,22 @@ pre.bloco-codigo {
   }
 }
 
+/* ---- enfeites: ícones, artes e diagramas ---- */
+svg.ico{width:.9em;height:.9em;margin-right:.45em;vertical-align:-.06em;fill:none;stroke:var(--acento);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+figure.arte{margin:1.6rem auto;text-align:center;break-inside:avoid}
+figure.arte img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
+figure.arte figcaption,figure.diag figcaption{margin-top:.5rem;font-style:italic;font-size:.85em;color:var(--texto-suave);text-align:center}
+figure.diag{margin:1.4rem 0;break-inside:avoid}
+ol.fluxo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;margin:0;padding:0}
+ol.fluxo li{flex:1 1 7rem;max-width:11rem;margin:0;padding:.55rem .6rem;text-align:center;border:1px solid var(--borda-forte);border-top:3px solid var(--acento);border-radius:6px;background:var(--acento-fraco)}
+ol.fluxo b,ol.escada b{display:block;font-family:var(--serifa-titulo)}
+ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
+ol.escada{list-style:none;margin:0;padding:0}
+ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
+ol.escada b{min-width:1.6em}
+html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
+@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
+
 
 /* ============================================================
    GUIA DO MESTRE — paleta própria: couro roxo e ouro
@@ -1054,9 +1070,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap1">
   <div class="abertura">
     <span class="alg">Capítulo Um</span>
-    <h2>O que o Mestre faz</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/></svg>O que o Mestre faz</h2>
     <p>A única coisa que você não pode delegar</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/gui-mesa.webp" width="900" height="600" loading="lazy" alt="Um mentor centauro abre o mapa da cidade diante de três heróis"><figcaption>A mesa começa com um mapa e um problema.</figcaption></figure>
 
   <p class="abre">Você descreve o mundo, interpreta tudo que não é um personagem dos
   jogadores, e decide o que as regras não decidem. Só isso. Você <strong>não</strong>
@@ -1110,7 +1126,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap2">
   <div class="abertura">
     <span class="alg">Capítulo Dois</span>
-    <h2>Pedir testes</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 21 7v10l-9 5-9-5V7zM12 2 7 14h10zM3 7l4 7-4 3M21 7l-4 7 4 3M7 14l5 8 5-8"/></svg>Pedir testes</h2>
     <p>Quando rolar, quando não rolar, e o que fazer com o resultado</p>
   </div>
 
@@ -1211,7 +1227,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap3">
   <div class="abertura">
     <span class="alg">Capítulo Três</span>
-    <h2>Uma história que prende</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3c-4 4-3 13 5 13s9-9 5-13M9 6v10M12 6v10M15 6v10M9 21h6M12 16v5M7 6h10"/></svg>Uma história que prende</h2>
     <p>Gancho, promessa, profecia e o direito de escolher</p>
   </div>
 
@@ -1290,9 +1306,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap4">
   <div class="abertura">
     <span class="alg">Capítulo Quatro</span>
-    <h2>Da one-shot à campanha</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h5v-5h4v-5h4V6h5M3 21h18"/></svg>Da one-shot à campanha</h2>
     <p>Três formatos, e como dimensionar cada um</p>
-  </div>
+  </div><figure class="diag"><ol class="fluxo"><li><b>One-shot</b><span>1 sessão de 3 a 5 horas</span></li><li><b>Arco curto</b><span>3 a 6 sessões</span></li><li><b>Campanha longa</b><span>meses</span></li></ol><figcaption>Comece pequeno.</figcaption></figure>
 
   <p class="abre">O formato muda tudo: quantos combates cabem, quanto tempo o vilão tem
   para existir, e se vale a pena o grupo ter Interlúdio.</p>
@@ -1360,7 +1376,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap5">
   <div class="abertura">
     <span class="alg">Capítulo Cinco</span>
-    <h2>Gente</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21c1-5 4-8 8-8s7 3 8 8"/></svg>Gente</h2>
     <p>Criar NPCs que a mesa lembra, e o vilão que sustenta a campanha</p>
   </div>
 
@@ -1430,9 +1446,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap6">
   <div class="abertura">
     <span class="alg">Capítulo Seis</span>
-    <h2>Cenas de investigação</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14M15 15l6 6"/></svg>Cenas de investigação</h2>
     <p>A regra dos três indícios, e o que fazer quando travam</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/gui-investigacao.webp" width="900" height="600" loading="lazy" alt="Uma semideusa examina marcas de garra na parede de um museu"><figcaption>A pista principal nunca pede teste.</figcaption></figure>
 
   <p class="abre">Investigação trava quando o Mestre esconde uma conclusão atrás de um
   teste. A pista não é a recompensa: a <strong>decisão sobre o que fazer com ela</strong>
@@ -1486,7 +1502,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap7">
   <div class="abertura">
     <span class="alg">Capítulo Sete</span>
-    <h2>Cenas de combate</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l12 12M4 4h4M4 4v4M20 4 8 16M20 4h-4M20 4v4M13 19l6-6M5 13l6 6M17 17l3 3M7 17l-3 3"/></svg>Cenas de combate</h2>
     <p>Objetivo, terreno, e quando parar de rolar</p>
   </div>
 
@@ -1631,9 +1647,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap8">
   <div class="abertura">
     <span class="alg">Capítulo Oito</span>
-    <h2>O mundo resiste</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M6 21h12M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/></svg>O mundo resiste</h2>
     <p>Portas, correntes, paredes: quebrar coisas tem regra</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/gui-mortal.webp" width="900" height="600" loading="lazy" alt="Um ciclope de capa de chuva espera o ônibus numa avenida cheia"><figcaption>Os mortais veem o que conseguem.</figcaption></figure>
 
   <p class="abre">Arrombar coisas é metade do que um semideus faz. Objetos têm
   <strong>DEF</strong>, <strong>PV</strong> e um <strong>Limiar</strong> — e é o Limiar
@@ -1704,7 +1720,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap9">
   <div class="abertura">
     <span class="alg">Capítulo Nove</span>
-    <h2>Perigos</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22c-4 0-7-3-7-7 0-3 2-5 4-8 0 3 1 4 2 4 0-4 1-6 3-9 0 4 5 7 5 13 0 4-3 7-7 7"/></svg>Perigos</h2>
     <p>Fogo, lava, afogamento, queda, frio, veneno e escuridão</p>
   </div>
 
@@ -1839,7 +1855,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap10">
   <div class="abertura">
     <span class="alg">Capítulo Dez</span>
-    <h2>Ritmo e recompensa</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v4c-4 2-4 10 0 14h4c4-4 4-12 0-14V3M10 8C6 6 5 9 7 12M14 8c4-2 5 1 3 4"/></svg>Ritmo e recompensa</h2>
     <p>Quando subir de nível, e o que dar além de dracmas</p>
   </div>
 
@@ -2178,7 +2194,7 @@ pre.bloco-codigo {
   <p><strong>O que este livro não faz.</strong> Não te ensina a improvisar, a ler a mesa
   nem a saber quando calar a boca. Isso não cabe em regra: vem de mestrar, errar e
   mestrar de novo.</p>
-  <p class="versao-do-livro">Versão <strong>0.19.0</strong> · 26/09/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
+  <p class="versao-do-livro">Versão <strong>0.20.0</strong> · 14/12/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
 </footer>
 
 </div><!-- /mancha -->

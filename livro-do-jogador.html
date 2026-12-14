@@ -943,6 +943,22 @@ pre.bloco-codigo {
   }
 }
 
+/* ---- enfeites: ícones, artes e diagramas ---- */
+svg.ico{width:.9em;height:.9em;margin-right:.45em;vertical-align:-.06em;fill:none;stroke:var(--acento);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+figure.arte{margin:1.6rem auto;text-align:center;break-inside:avoid}
+figure.arte img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
+figure.arte figcaption,figure.diag figcaption{margin-top:.5rem;font-style:italic;font-size:.85em;color:var(--texto-suave);text-align:center}
+figure.diag{margin:1.4rem 0;break-inside:avoid}
+ol.fluxo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;margin:0;padding:0}
+ol.fluxo li{flex:1 1 7rem;max-width:11rem;margin:0;padding:.55rem .6rem;text-align:center;border:1px solid var(--borda-forte);border-top:3px solid var(--acento);border-radius:6px;background:var(--acento-fraco)}
+ol.fluxo b,ol.escada b{display:block;font-family:var(--serifa-titulo)}
+ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
+ol.escada{list-style:none;margin:0;padding:0}
+ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
+ol.escada b{min-width:1.6em}
+html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
+@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
+
 </style>
 </head>
 <body>
@@ -1004,9 +1020,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap1">
   <div class="abertura">
     <span class="alg">Capítulo Um</span>
-    <h2>Antes de tudo</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-8a7 7 0 0 1 14 0v8h-4v-6h-6v6H5M12 5V2M8 2h8"/></svg>Antes de tudo</h2>
     <p>O que é este jogo e o que você precisa</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/jog-linhagem.webp" width="900" height="600" loading="lazy" alt="Um jovem semideus vê no escudo de bronze uma silhueta divina"><figcaption>O sangue responde antes de você.</figcaption></figure>
 
   <p class="abre"><strong>Ascensão dos Semideuses</strong> é um RPG de mesa. Um grupo de
   pessoas senta junto, cada uma inventa um personagem, e uma delas — o
@@ -1067,9 +1083,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap2">
   <div class="abertura">
     <span class="alg">Capítulo Dois</span>
-    <h2>Como se joga</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 21 7v10l-9 5-9-5V7zM12 2 7 14h10zM3 7l4 7-4 3M21 7l-4 7 4 3M7 14l5 8 5-8"/></svg>Como se joga</h2>
     <p>O d20, a dificuldade, e as duas palavras que mais importam</p>
-  </div>
+  </div><figure class="diag"><ol class="fluxo"><li><b>1d20</b><span>role</span></li><li><b>+ atributo</b><span>e proficiência</span></li><li><b>contra</b><span>CD, DEF ou defesa passiva</span></li><li><b>14 +</b><span>atributo + proficiência = defesa</span></li></ol><figcaption>Quem causa o efeito é quem rola.</figcaption></figure><figure class="diag"><ol class="fluxo"><li><b>PV</b><span>descanso longo devolve metade</span></li><li><b>SP · Vigor</b><span>voltam em uma hora</span></li><li><b>MP · Mana</b><span>só dormindo</span></li></ol><figcaption>Três reservas, três ritmos.</figcaption></figure>
 
   <p class="abre">Quase tudo neste jogo se resolve do mesmo jeito. Você quer fazer alguma
   coisa que pode dar errado. Você rola um dado de vinte lados, soma um número da sua ficha,
@@ -1205,9 +1221,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap3">
   <div class="abertura">
     <span class="alg">Capítulo Três</span>
-    <h2>Criação de personagem</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21c1-5 4-8 8-8s7 3 8 8"/></svg>Criação de personagem</h2>
     <p>Sete etapas, nesta ordem</p>
-  </div>
+  </div><figure class="diag"><ol class="fluxo"><li><b>1</b><span>Atributos</span></li><li><b>2</b><span>Conceito mortal</span></li><li><b>3</b><span>Húbris</span></li><li><b>4</b><span>Classe</span></li><li><b>5</b><span>Perícias</span></li><li><b>6</b><span>Parente divino</span></li><li><b>7</b><span>Finalização</span></li></ol><figcaption>As sete etapas, nesta ordem.</figcaption></figure>
 
   <p class="abre">Faça na ordem. Cada etapa usa alguma coisa decidida na anterior, e a última
   amarra tudo. Ao final deste capítulo você tem um semideus pronto para jogar.</p>
@@ -1887,9 +1903,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap4">
   <div class="abertura">
     <span class="alg">Capítulo Quatro</span>
-    <h2>Equipamento e itens</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v4c-4 2-4 10 0 14h4c4-4 4-12 0-14V3M10 8C6 6 5 9 7 12M14 8c4-2 5 1 3 4"/></svg>Equipamento e itens</h2>
     <p>Armas, armaduras, curativos, relíquias, dinheiro e o que cabe nas suas costas</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/jog-itens.webp" width="900" height="600" loading="lazy" alt="Um jovem forja uma lâmina de bronze numa oficina"><figcaption>Toda lâmina tem uma história.</figcaption></figure>
 
   <p class="abre">Seu personagem já existe. Agora ele precisa de alguma coisa para
   segurar — e de alguma coisa que o mantenha vivo. Este capítulo reúne armas, armaduras,
@@ -2709,9 +2725,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap5">
   <div class="abertura">
     <span class="alg">Capítulo Cinco</span>
-    <h2>Combate</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l12 12M4 4h4M4 4v4M20 4 8 16M20 4h-4M20 4v4M13 19l6-6M5 13l6 6M17 17l3 3M7 17l-3 3"/></svg>Combate</h2>
     <p>Curto, letal, e cheio de decisão</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/jog-combate.webp" width="900" height="600" loading="lazy" alt="Dois semideuses enfrentam uma serpente de três cabeças"><figcaption>Curto, letal e cheio de decisão.</figcaption></figure><figure class="diag"><ol class="fluxo"><li><b>Iniciativa</b><span>1d20 + DES</span></li><li><b>Movimento</b><span>9 metros</span></li><li><b>Ação</b><span>o principal</span></li><li><b>Bônus</b><span>se algo conceder</span></li><li><b>Reação</b><span>fora do turno</span></li></ol><figcaption>O seu turno.</figcaption></figure>
 
   <p class="abre">Quando a briga começa, todo mundo rola <span class="dado">1d20 + DES</span> —
   a <em class="termo">Iniciativa</em> — e age nessa ordem. Uma volta completa é uma
@@ -3001,7 +3017,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap6">
   <div class="abertura">
     <span class="alg">Capítulo Seis</span>
-    <h2>Condições</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/></svg>Condições</h2>
     <p>O que pode acontecer com o seu corpo, a sua mente e o seu destino</p>
   </div>
 
@@ -3361,9 +3377,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap7">
   <div class="abertura">
     <span class="alg">Capítulo Sete</span>
-    <h2>Criação de habilidades</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>Criação de habilidades</h2>
     <p>O motor: pontos, alcance, duração e o que cada ponto compra</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/jog-poderes.webp" width="900" height="600" loading="lazy" alt="Água, raio e fogo se juntam na mão de um semideus"><figcaption>O motor dá forma ao que você herdou.</figcaption></figure>
 
   <p class="abre">Este jogo não tem lista de magias. Você <strong>constrói</strong> cada
   habilidade sua, comprando efeitos com pontos, e leva pronta para o Mestre aprovar. É a
@@ -4068,9 +4084,9 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap8">
   <div class="abertura">
     <span class="alg">Capítulo Oito</span>
-    <h2>Entre aventuras</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22c-4 0-7-3-7-7 0-3 2-5 4-8 0 3 1 4 2 4 0-4 1-6 3-9 0 4 5 7 5 13 0 4-3 7-7 7"/></svg>Entre aventuras</h2>
     <p>Descanso, comida e o tempo em que você vira alguém</p>
-  </div>
+  </div><figure class="arte"><img src="imagens/arte/jog-descanso.webp" width="900" height="600" loading="lazy" alt="Semideuses descansam ao redor de uma fogueira num terraço"><figcaption>É aqui que se vira alguém.</figcaption></figure>
 
   <p class="abre">Um semideus não é feito nas brigas. É feito no que acontece entre elas —
   no treino, na oficina, na mesa de jantar, na conversa difícil que ficou pendente.</p>
@@ -4175,7 +4191,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap9">
   <div class="abertura">
     <span class="alg">Capítulo Nove</span>
-    <h2>Subir de nível</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h5v-5h4v-5h4V6h5M3 21h18"/></svg>Subir de nível</h2>
     <p>O que você ganha, do nível 1 ao 20</p>
   </div>
 
@@ -4458,7 +4474,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap10">
   <div class="abertura">
     <span class="alg">Capítulo Dez</span>
-    <h2>Uma ficha pronta</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3h12M6 4v11M9 8h6M9 12h6"/></svg>Uma ficha pronta</h2>
     <p>As sete etapas aplicadas do começo ao fim</p>
   </div>
 
@@ -4529,7 +4545,7 @@ pre.bloco-codigo {
 <section class="capitulo" id="cap11">
   <div class="abertura">
     <span class="alg">Capítulo Onze</span>
-    <h2>A mesa acontecendo</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3c-4 4-3 13 5 13s9-9 5-13M9 6v10M12 6v10M15 6v10M9 21h6M12 16v5M7 6h10"/></svg>A mesa acontecendo</h2>
     <p>Uma cena inteira, dado a dado — e a página que fica no meio da mesa</p>
   </div>
 
@@ -4712,7 +4728,7 @@ pre.bloco-codigo {
   Escala de Kleos, o motor de criação de monstros e 38 criaturas. O
   <a href="grimorio.html"><em>Grimório</em></a> traz a Magia da Névoa. E a <a href="ficha.html"><em>Ficha do Herói</em></a> é um livro
   só dela: preenche na tela, aceita o retrato do personagem e sai em PDF.</p>
-  <p class="versao-do-livro">Versão <strong>0.19.0</strong> · 26/09/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
+  <p class="versao-do-livro">Versão <strong>0.20.0</strong> · 14/12/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
 </footer>
 
 </div><!-- /mancha -->

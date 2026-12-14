@@ -21,7 +21,7 @@ registradas, e a regra só fecha depois de sobreviver aos dois. As vezes em que 
 números contrariaram a intuição estão documentadas mais abaixo — e também as que
 só apareceram jogando, porque as duas listas não se sobrepõem.
 
-**Versão atual:** 0.19.0 · 26/09/2026 · [Changelog](CHANGELOG.md)
+**Versão atual:** 0.20.0 · 14/12/2026 · [Changelog](CHANGELOG.md)
 
 ---
 

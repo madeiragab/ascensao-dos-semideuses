@@ -943,6 +943,22 @@ pre.bloco-codigo {
   }
 }
 
+/* ---- enfeites: ícones, artes e diagramas ---- */
+svg.ico{width:.9em;height:.9em;margin-right:.45em;vertical-align:-.06em;fill:none;stroke:var(--acento);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+figure.arte{margin:1.6rem auto;text-align:center;break-inside:avoid}
+figure.arte img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
+figure.arte figcaption,figure.diag figcaption{margin-top:.5rem;font-style:italic;font-size:.85em;color:var(--texto-suave);text-align:center}
+figure.diag{margin:1.4rem 0;break-inside:avoid}
+ol.fluxo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;margin:0;padding:0}
+ol.fluxo li{flex:1 1 7rem;max-width:11rem;margin:0;padding:.55rem .6rem;text-align:center;border:1px solid var(--borda-forte);border-top:3px solid var(--acento);border-radius:6px;background:var(--acento-fraco)}
+ol.fluxo b,ol.escada b{display:block;font-family:var(--serifa-titulo)}
+ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
+ol.escada{list-style:none;margin:0;padding:0}
+ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
+ol.escada b{min-width:1.6em}
+html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
+@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
+
 </style>
 </head>
 <body>
@@ -990,15 +1006,15 @@ pre.bloco-codigo {
 </nav>
 
 <section class="capitulo" id="parte1">
-<h2>Parte I — A Escala de Kleos</h2>
+<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h5v-5h4v-5h4V6h5M3 21h18"/></svg>Parte I — A Escala de Kleos</h2><figure class="arte"><img src="imagens/arte/bes-kleos.webp" width="900" height="600" loading="lazy" alt="Um herói com escudo diante de monstros cada vez maiores"><figcaption>Kleos mede o que a morte da criatura significa.</figcaption></figure>
 <div class="ornamento">❖</div>
-<h2 id="secao-1">1. O que é Kleos</h2>
+<h2 id="secao-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/></svg>1. O que é Kleos</h2>
 <p><strong>Κλέος</strong> era, para os gregos, a glória que sobrevive a quem a conquistou. Não a força de um herói: o tamanho da história que contam sobre ele depois.</p>
 <p>Neste livro, o <strong>Kleos</strong> de uma criatura mede exatamente isso — <strong>quanta glória custa derrubá-la</strong>. E, porque glória e perigo são a mesma moeda na boca de um poeta, ele mede também quantos semideuses treinados são necessários para sobreviver ao encontro.</p>
 <div class="destaque"><p><strong>A regra em uma frase:</strong> uma criatura de <strong>Kleos N</strong> é um combate justo e perigoso para <strong>N semideuses</strong>.</p></div>
 <p>Kleos 1 é uma criatura que um único semideus resolve. Kleos 10 é um deus olímpico, e dez semideuses ainda vão sangrar por isso. Kleos 11 não é para ser vencido por semideuses de jeito nenhum.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-2">2. Os onze degraus</h2>
+<h2 id="secao-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h5v-5h4v-5h4V6h5M3 21h18"/></svg>2. Os onze degraus</h2>
 <p>Cada degrau tem nome, porque "monstro de dificuldade 6" não é coisa que se diga numa mesa.</p>
 <div class="rolagem"><table>
 <thead><tr><th>Kleos</th><th>Degrau</th><th>O que a morte dessa criatura significa</th></tr></thead>
@@ -1046,7 +1062,7 @@ pre.bloco-codigo {
 <p><strong>A tabela conta com as Fases</strong> (<a href="#secao-10">seção 10</a>). Foi medida com o chefe de cada encontro dividido em Fases, de um a cinco jogadores. Sem elas o mesmo degrau cai em cerca de duas rodadas.</p>
 <p><strong>Aliados eventuais contam.</strong> Um deus que aparece numa cena e luta ao seu lado soma o Kleos dele. É por isso que existem alianças na mitologia — e é assim que um Cataclisma vira um problema resolvível.</p>
 <p><strong>Aliados recorrentes não somam, e isso não é esquecimento.</strong> O NPC que anda com o grupo toda sessão já está contado na linha da tabela: onde você lê "3 heróis", leia "três personagens em campo", sejam eles jogadores ou aliados fixos. O Kleos do Grupo − 2 do Guia do Mestre é a linha com que você <strong>monta</strong> a ficha desse aliado — quão duro ele é — e não o que ele <strong>contribui</strong> para o orçamento do encontro.</p>
-<div class="destaque"><p><strong>Onde isso dá errado.</strong> Um herói de nível 9 com dois aliados recorrentes: a tabela diz Kleos do Grupo <strong>7</strong>. Somando os aliados como se fossem eventuais, ele seria 2¼ + 5 + 5 = <strong>12</strong>, e o Mestre montaria um encontro cinco degraus acima do que o grupo aguenta. Cinco degraus é a faixa <strong>Derrota</strong> com folga: não é um combate, é uma cena de morte. Use a tabela, não a soma.</p></div>
+<div class="destaque"><p><strong>Onde isso dá errado.</strong> Um herói de nível 9 com dois aliados recorrentes: a tabela diz Kleos do Grupo <strong>7</strong>. Somando os aliados como se fossem eventuais, ele seria 2¼ + 5 + 5 = <strong>12</strong>, e o Mestre montaria um encontro cinco degraus acima do que o grupo aguenta. Cinco degraus é a faixa <strong>Derrota</strong> com folga: não é um combate, é uma cena de morte. Use a tabela, não a soma.</p></div><figure class="diag"><ol class="escada"><li style="--n:0"><b>1</b><span>Rumor</span></li><li style="--n:1"><b>2</b><span>Boato</span></li><li style="--n:2"><b>3</b><span>Conto</span></li><li style="--n:3"><b>4</b><span>Façanha</span></li><li style="--n:4"><b>5</b><span>Feito</span></li><li style="--n:5"><b>6</b><span>Canção</span></li><li style="--n:6"><b>7</b><span>Lenda</span></li><li style="--n:7"><b>8</b><span>Mito</span></li><li style="--n:8"><b>9</b><span>Epopeia</span></li><li style="--n:9"><b>10</b><span>Teomaquia</span></li><li style="--n:10"><b>11</b><span>Cataclisma</span></li></ol><figcaption>A Escala de Kleos.</figcaption></figure>
 <h3>A mesa grande não se multiplica</h3>
 <p>A primeira versão desta tabela multiplicava: quatro heróis de nível 5 valiam 4 × 1¾ = 7. Medido com o motor jogando o jogo inteiro, esse encontro é um <strong>massacre contra o grupo</strong>:</p>
 <div class="rolagem"><table>
@@ -1223,7 +1239,7 @@ pre.bloco-codigo {
 <p><strong>Um monstro só rende uma vez.</strong> Um bando de seis capangas de Kleos 1 não rende seis vezes 1d6 — rende o que a soma deles valia como encontro (<a href="#secao-5">seção 5</a>). O saque acompanha o <strong>Kleos do encontro</strong>, não a contagem de corpos.</p>
 </section>
 <section class="capitulo" id="parte2">
-<h2>Parte II — A Forja de Monstros</h2>
+<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>Parte II — A Forja de Monstros</h2>
 <p>Motor de criação. Toda criatura deste livro foi construída com estas regras, e qualquer Mestre pode construir outras em dez minutos.</p>
 <p>O princípio é o mesmo do Livro I: <strong>a aparência é livre, o perfil mecânico não é.</strong> Uma serpente de bronze, um cão de fogo e um tio esquisito da vizinhança podem ter o mesmo perfil de Kleos 3.</p>
 <div class="ornamento">❖</div>
@@ -1268,7 +1284,7 @@ pre.bloco-codigo {
 <p>Traços e Poderes, nas quantidades da tabela de Orçamento. <strong>Traço</strong> é passivo e está sempre ligado (<a href="#secao-13">seção 13</a>); <strong>Poder</strong> é uma ação, com Recarga ou número de usos (<a href="#secao-14">seção 14</a>).</p>
 <h3>Passo 8 · As peças de chefe</h3>
 <p>Só se o Kleos permitir: <strong>Fases</strong> a partir do 2, sempre que ela for o chefe do encontro (<a href="#secao-10">seção 10</a>), <strong>Arremetidas</strong> a partir do 6 (<a href="#secao-15">seção 15</a>), <strong>Recusas</strong> a partir do 5 (<a href="#secao-16">seção 16</a>), <strong>Vontade do Lugar</strong> a partir do 8, <strong>Presença</strong> a partir do 9.</p>
-<div class="destaque"><p><strong>Isto custa Kleos, e foi medido.</strong> Uma criatura com Poder de área <em>e</em> Arremetidas vale cerca de <strong>+1 Kleos</strong> em cima da linha crua da Tábua — conte assim ao montar o encontro. Os números estão no fim da <a href="#secao-15">seção 15</a>.</p></div>
+<div class="destaque"><p><strong>Isto custa Kleos, e foi medido.</strong> Uma criatura com Poder de área <em>e</em> Arremetidas vale cerca de <strong>+1 Kleos</strong> em cima da linha crua da Tábua — conte assim ao montar o encontro. Os números estão no fim da <a href="#secao-15">seção 15</a>.</p></div><figure class="arte"><img src="imagens/arte/bes-forja.webp" width="900" height="600" loading="lazy" alt="Um bestiário de bronze aberto entre chifres, escamas e esboços"><figcaption>Todo monstro é montado peça por peça.</figcaption></figure>
 <h3>Passo 9 · A Fraqueza Mítica</h3>
 <p>Obrigatória, sem exceção (<a href="#secao-19">seção 19</a>). Se você não consegue escrever como derrotá-la sem força bruta, ela não está pronta.</p>
 <h3>Passo 10 · Escrever a ficha</h3>
@@ -1530,12 +1546,12 @@ O QUE ACONTECE AO MORRER
 <ol><li>Todo monstro começa de uma linha da Tábua de Kleos.</li><li>Arquétipos trocam números, nunca os aumentam de graça.</li><li>Nenhum Poder tira um personagem do combate por mais de uma rodada sem nova Rolagem de Efeito no fim do turno do alvo.</li><li>Efeitos de derrota instantânea exigem aviso dentro da ficção.</li><li>Arremetidas só existem a partir de Kleos 6, e param quando a criatura é Atordoada.</li><li>Recusas são anunciadas em voz alta.</li><li>Toda criatura tem uma Fraqueza Mítica descobrível.</li><li>Monstros de Kleos 1–8 se dissolvem; de 9–10 são derrotados, não mortos; de 11 precisam de um Selo.</li><li>Inimigos 4 ou mais degraus abaixo do maior Kleos presente são cenário.</li><li>Se o combate ficou justo mas chato, o problema não era o Kleos — era o mapa.</li></ol>
 </section>
 <section class="capitulo" id="parte3">
-<h2>Parte III — Criaturas de Kleos 1 a 5</h2>
+<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c3 0 6 4 6 6s-2 3-6 2c-4 1-6 0-6-2s3-6 6-6M5 8a2 2 0 1 0 .1 0M9 4a2 2 0 1 0 .1 0M15 4a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0"/></svg>Parte III — Criaturas de Kleos 1 a 5</h2>
 <p>Do que ninguém lembra ao que ganha apelido.</p>
 <div class="ornamento">❖</div>
 <div class="degrau" id="kleos-1"><h2>Kleos 1 <span>·</span> Rumor</h2>
 <p>Um semideus resolve sozinho. Servem para ensinar as regras, gastar recursos e</p>
-</div>
+</div><figure class="arte"><img src="imagens/arte/bes-menores.webp" width="900" height="600" loading="lazy" alt="Harpias e um escorpião gigante saem do túnel do metrô"><figcaption>Do rumor ao feito.</figcaption></figure>
 <p>lembrar ao grupo que o mundo mortal também morde.*</p>
 <div class="ornamento">❖</div>
 <article class="criatura" id="criatura-satiro-errante">
@@ -1927,13 +1943,13 @@ O QUE ACONTECE AO MORRER
 </article>
 </section>
 <section class="capitulo" id="parte4">
-<h2>Parte IV — Criaturas de Kleos 6 a 11</h2>
+<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c3 0 6 4 6 6s-2 3-6 2c-4 1-6 0-6-2s3-6 6-6M5 8a2 2 0 1 0 .1 0M9 4a2 2 0 1 0 .1 0M15 4a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0"/></svg>Parte IV — Criaturas de Kleos 6 a 11</h2>
 <p>Da canção ao fim do mundo.</p>
 <p>A partir daqui todas as criaturas têm <strong>Arremetidas</strong> e <strong>Recusas</strong>. Releia as seções 15 e 16 antes de usá-las: um chefe sem Arremetidas é derrubado por quantidade de ações antes de fazer qualquer coisa memorável.</p>
 <div class="ornamento">❖</div>
 <div class="degrau" id="kleos-6"><h2>Kleos 6 <span>·</span> Canção</h2>
 <p>Um sátiro escreve uma música sobre isso.</p>
-</div>
+</div><figure class="arte"><img src="imagens/arte/bes-maiores.webp" width="900" height="600" loading="lazy" alt="Uma hidra enrolada numa ponte sobre a rodovia"><figcaption>Da canção ao cataclisma.</figcaption></figure>
 <div class="ornamento">❖</div>
 <article class="criatura" id="criatura-quimera">
 <h3>QUIMERA<span class="kleos">Kleos 6 · Canção</span></h3>
@@ -2389,7 +2405,7 @@ O QUE ACONTECE AO MORRER
 <p><strong>38 criaturas.</strong></p>
 </section>
 <section class="capitulo" id="parte5">
-<h2>Parte V — A Fera Vinculada</h2>
+<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c3 0 6 4 6 6s-2 3-6 2c-4 1-6 0-6-2s3-6 6-6M5 8a2 2 0 1 0 .1 0M9 4a2 2 0 1 0 .1 0M15 4a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0"/></svg>Parte V — A Fera Vinculada</h2><figure class="arte"><img src="imagens/arte/bes-fera.webp" width="900" height="600" loading="lazy" alt="Um semideus toca a testa de um grifo ferido"><figcaption>Nem toda luta termina em morte.</figcaption></figure>
 <p>Toda criatura deste livro existe para ser enfrentada. Algumas podem ser poupadas — e as poupadas podem andar junto.</p>
 <p>Um semideus não compra um monstro nem invoca um do nada. Ele <strong>poupa</strong> um bicho que devia ter matado, <strong>prova</strong> que merece ser seguido e <strong>sela</strong> o acordo com um nome. Nada aqui é peça nova: a fera usa o bloco que já está neste livro, o <strong>Kleos</strong> que já mede tudo, os <strong>Vínculos</strong> do Capítulo Oito e as <strong>Ações de Interlúdio</strong> que o grupo já gasta.</p>
 <p>Três travas seguram a regra inteira, e vale entender as três antes das tabelas.</p>
@@ -2408,7 +2424,7 @@ O QUE ACONTECE AO MORRER
 <p><strong>Uma fera por semideus.</strong> Uma segunda exige outro Vínculo, e as duas nunca entram em campo juntas.</p>
 <p>Medido nos níveis 5, 7 e 10: duas casas abaixo do encontro justo, a fera vale de <strong>34% a 46% dos PV de um Guardião</strong>. É um corpo a mais na mesa, não um quarto personagem.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-23">23. Poupar, Provar, Selar</h2>
+<h2 id="secao-23"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M6 21h12M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/></svg>23. Poupar, Provar, Selar</h2><figure class="diag"><ol class="fluxo"><li><b>Poupar</b><span>viva, abaixo de metade dos PV</span></li><li><b>Provar</b><span>CD 10 + 3 por Kleos</span></li><li><b>Selar</b><span>Interlúdio · CD 10 + 2 por Kleos</span></li></ol><figcaption>O caminho da doma.</figcaption></figure>
 <h3>Poupar</h3>
 <p>A fera precisa terminar o combate <strong>viva, abaixo de metade dos PV, e ciente de que foi poupada</strong>. O jogador declara que recusa o golpe final — em voz alta, com o dado na mão.</p>
 <p>Não é de graça: enquanto um recua, ela ainda é um monstro em campo, e o resto do grupo continua apanhando. Se alguém a abater nesse intervalo, acabou.</p>
@@ -2520,7 +2536,7 @@ O QUE ACONTECE AO MORRER
   seção 5 dizia que muitos inimigos fracos valiam mais que a soma do Kleos.
   Valem menos — o grupo concentra fogo e cada morto para de causar dano para
   sempre. O texto foi refeito segundo o dado.</p>
-  <p class="versao-do-livro">Versão <strong>0.19.0</strong> · 26/09/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
+  <p class="versao-do-livro">Versão <strong>0.20.0</strong> · 14/12/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
 </footer>
 
 </div><!-- /mancha -->

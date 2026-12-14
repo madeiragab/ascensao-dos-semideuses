@@ -943,6 +943,22 @@ pre.bloco-codigo {
   }
 }
 
+/* ---- enfeites: ícones, artes e diagramas ---- */
+svg.ico{width:.9em;height:.9em;margin-right:.45em;vertical-align:-.06em;fill:none;stroke:var(--acento);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+figure.arte{margin:1.6rem auto;text-align:center;break-inside:avoid}
+figure.arte img{display:block;width:100%;max-width:30rem;height:auto;margin:0 auto}
+figure.arte figcaption,figure.diag figcaption{margin-top:.5rem;font-style:italic;font-size:.85em;color:var(--texto-suave);text-align:center}
+figure.diag{margin:1.4rem 0;break-inside:avoid}
+ol.fluxo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;margin:0;padding:0}
+ol.fluxo li{flex:1 1 7rem;max-width:11rem;margin:0;padding:.55rem .6rem;text-align:center;border:1px solid var(--borda-forte);border-top:3px solid var(--acento);border-radius:6px;background:var(--acento-fraco)}
+ol.fluxo b,ol.escada b{display:block;font-family:var(--serifa-titulo)}
+ol.fluxo span{display:block;font:.78em/1.35 var(--sans)}
+ol.escada{list-style:none;margin:0;padding:0}
+ol.escada li{display:flex;gap:.7rem;align-items:center;width:calc(36% + var(--n) * 6.4%);margin:.2rem 0;padding:.2rem .7rem;border-radius:0 6px 6px 0;border-left:4px solid var(--acento);background:var(--acento-fraco);font:.85em var(--sans)}
+ol.escada b{min-width:1.6em}
+html[data-theme="dark"] figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}
+@media (prefers-color-scheme:dark){figure.arte img{filter:drop-shadow(0 0 10px rgba(246,240,226,.28))}}
+
 
 /* ============================================================
    GRIMÓRIO — paleta própria: verde de couro e ouro velho.
@@ -1088,7 +1104,7 @@ pre.bloco-codigo {
 <p>Terceira fonte de poder do sistema, ao lado das Habilidades Elementais (herdadas do sangue divino) e das Habilidades Físicas (treinadas no corpo).</p>
 <p><strong>A diferença que define tudo:</strong> habilidades elementais são <em>o que você é</em>. Magia é <em>o que você aprendeu</em>. Qualquer pessoa pode conjurar — inclusive um mortal, inclusive um semideus que já tenha uma Afinidade. O preço é que magia precisa de mestre, de tempo, de instrumento e de gesto, e pode ser <strong>desfeita por quem se recusa a acreditar nela</strong>.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-34">34. O que é a Névoa</h2>
+<h2 id="secao-34"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3a9 9 0 1 0 6 13 8 8 0 0 1-6-13"/></svg>34. O que é a Névoa</h2>
 <p>A Névoa é o véu que separa o mundo mítico do mundo mortal. Ela não esconde os monstros: ela <strong>reescreve</strong> os monstros para olhos que não aguentariam vê-los. Um cão do inferno vira um rottweiler grande. Uma espada de bronze celestial vira um taco de beisebol. A Névoa não mente — ela traduz.</p>
 <p>Conjurar é fazer o contrário: em vez de deixar a Névoa traduzir o mundo mítico para os mortais, o conjurador <strong>impõe à Névoa uma tradução própria</strong>. Ele decide o que ela vai mostrar, e por quanto tempo.</p>
 <p>Duas densidades:</p>
@@ -1151,7 +1167,133 @@ Efeito de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiên
 <div class="ornamento">❖</div>
 <h2 id="secao-38">38. Descrença</h2>
 <p>Esta é a regra que separa magia de todo o resto do sistema.</p>
-<div class="destaque"><p>Uma criatura que tenha <strong>motivo para duvidar</strong> de uma criação de Névoa pode tentar a <strong>Descrença</strong> de duas formas. Com análise, faz <strong>Investigação contra a CD de Névoa</strong>. Com força interior, o conjurador faz <strong>Efeito de Fórmula contra a Vontade passiva</strong> dela. Sucesso na Investigação ou erro da Fórmula significa que a criatura deixou de acreditar.</p></div>
+<div class="destaque"><p>Uma criatura que tenha <strong>motivo para duvidar</strong> de uma criação de Névoa pode tentar a <strong>Descrença</strong> de duas formas. Com análise, faz <strong>Investigação contra a CD de Névoa</strong>. Com força interior, o conjurador faz <strong>Efeito de Fórmula contra a Vontade passiva</strong> dela. Sucesso na Investigação ou erro da Fórmula significa que a criatura deixou de acreditar.</p></div><figure class="arte"><img src="imagens/arte/gri-nevoa.webp" width="900" height="600" loading="lazy" alt="A névoa prateada faz um monstro parecer um caminhão de entregas"><figcaption>A Névoa não esconde: convence.</figcaption></figure><h2 id="secao-35"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22c-4 0-7-3-7-7 0-3 2-5 4-8 0 3 1 4 2 4 0-4 1-6 3-9 0 4 5 7 5 13 0 4-3 7-7 7"/></svg>35. Iniciação</h2>
+<p>Ninguém conjura por acidente. Para se tornar conjurador, o personagem precisa de uma <strong>Iniciação</strong>, e só existem dois caminhos:</p>
+<p><strong>Pela deusa.</strong> Hécate, ou um enviado dela, aceita o personagem. Isso é sempre um evento de campanha, não uma escolha de ficha — a deusa cobra alguma coisa, mesmo que só muito depois.</p>
+<p><strong>Por quem já domina.</strong> Um conjurador experiente — chamado de <strong>místes</strong> — pode iniciar outra pessoa. Leva tempo, exige confiança, e o mestre carrega parte da responsabilidade pelo que o aprendiz fizer.</p>
+<p>A Iniciação concede:</p>
+<ul><li>proficiência na perícia <strong>Mitologia</strong>, se ainda não tiver;</li><li>um <strong>Repositório</strong> vazio;</li><li>as três primeiras Fórmulas de <strong>Círculo 0</strong> à sua escolha.</li></ul>
+<p><strong>Atributo de Conjuração: Inteligência</strong>, sempre, para todo mundo. Magia é estudo, não sangue. Um semideus cujo Atributo Divino seja Sabedoria ou Carisma conjura suas habilidades elementais com um atributo e suas Fórmulas com outro — e isso é proposital: acumular as duas coisas deve custar caro na distribuição de atributos.</p>
+<pre class="bloco-codigo">CD de Névoa        = 8 + modificador de Inteligência + bônus de proficiência
+Ataque de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiência
+Efeito de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiência</pre>
+<p>São três números para dois papéis, e vale saber qual é qual antes da primeira Fórmula. <strong>Ataque e Efeito são seus:</strong> você rola, contra a DEF ou contra uma defesa passiva alheia. A <strong>CD de Névoa é o número que os outros rolam contra</strong>, e só aparece quando alguém testa uma perícia para desfazer o que você fez — a Descrença por Investigação é o caso comum. Ela usa base 8, e não 14, porque quem soma o d20 ali é o outro lado da mesa. As duas bases descrevem a mesma chance vista de pontas opostas.</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-36">36. O Repositório e as Fórmulas</h2>
+<p>Uma <strong>Fórmula</strong> é uma instrução registrada para dobrar a Névoa de um jeito específico. Ela não é memorizada: é <strong>consultada</strong>.</p>
+<p>O <strong>Repositório</strong> é onde as Fórmulas ficam. Cada conjurador escolhe a forma do seu na Iniciação:</p>
+<div class="rolagem"><table>
+<thead><tr><th>Repositório</th><th>Vantagem</th><th>Risco</th></tr></thead>
+<tbody>
+<tr><td><strong>Grimório</strong> — caderno, códice, pasta de anotações</td><td>fácil de expandir e copiar</td><td>pode ser roubado, molhado, queimado</td></tr>
+<tr><td><strong>Tatuagens</strong> — as Fórmulas na própria pele</td><td>nunca é perdido nem desarmado</td><td>expandir exige um místes e dias de trabalho; as marcas são visíveis</td></tr>
+<tr><td><strong>Cordel de nós</strong> — cordas, contas, amuletos amarrados</td><td>rápido de consultar, discreto</td><td>se romper, as Fórmulas se embaralham até serem reorganizadas</td></tr>
+<tr><td><strong>Marcas de giz</strong> — desenhadas na hora sobre qualquer superfície</td><td>improvisável em qualquer lugar</td><td>precisa ser redesenhado a cada Descanso Longo</td></tr>
+</tbody>
+</table></div>
+<p><strong>Fórmulas não ocupam espaço de Memória.</strong> Esse é o contraste central com as habilidades elementais: um semideus tem poucas habilidades sempre prontas na Memória; um conjurador pode ter dezenas de Fórmulas, mas depende de um objeto, de gestos e de voz para usá-las.</p>
+<p><strong>Sem o Repositório em mãos, você não conjura</strong> — exceto pela regra de Refluxo (37.4).</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-37">37. Conjuração</h2>
+<h3 id="secao-37-1">37.1 Círculos e custo</h3>
+<p>Fórmulas se organizam em <strong>Círculos</strong> de 0 a 4, com a mesma estrutura de custo das habilidades:</p>
+<div class="rolagem"><table>
+<thead><tr><th>Círculo</th><th>Poder</th><th>Custo em MP</th><th>Nível mínimo</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Truque</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>Menor</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>Média</td><td>4</td><td>5</td></tr>
+<tr><td>3</td><td>Maior</td><td>6</td><td>10</td></tr>
+<tr><td>4</td><td>Suprema</td><td>9</td><td>15</td></tr>
+</tbody>
+</table></div>
+<p>Fórmulas de Círculo 0 podem ser conjuradas à vontade, sem custo.</p>
+<h3 id="secao-37-2">37.2 Componentes</h3>
+<p>Toda Fórmula exige componentes. Eles são o que torna a magia <strong>interrompível</strong>, e é por isso que ela pode ser mais versátil que uma habilidade elemental sem ficar melhor que ela.</p>
+<ul><li><strong>Voz (V)</strong> — uma palavra ou frase dita em voz audível. Impossível enquanto <strong>Silenciado</strong>.</li><li><strong>Gesto (G)</strong> — um traçado com uma mão livre. Impossível se ambas as mãos estiverem ocupadas, ou se estiver <strong>Preso</strong>, <strong>Paralisado</strong> ou <strong>Agarrado</strong> de forma que prenda os braços.</li><li><strong>Foco (F)</strong> — o Repositório precisa estar acessível: em mãos, na pele, ou ao alcance imediato.</li></ul>
+<p>Uma arma de uma mão e um escudo ocupam as duas mãos. Um conjurador que queira lutar e conjurar precisa resolver isso — largando o escudo, usando arma Versátil, ou escolhendo Fórmulas sem Gesto.</p>
+<h3 id="secao-37-3">37.3 Concentração</h3>
+<p>Fórmulas com duração prolongada exigem <strong>Concentração</strong>, seguindo as regras já existentes no <a href="livro-do-jogador.html#cap7">Capítulo Sete do Livro do Jogador</a>: só uma por vez. Ao sofrer dano, a fonte faz uma Rolagem de Efeito contra sua Fortitude; use o bônus definido naquela regra. Um erro mantém a Concentração e um acerto a encerra.</p>
+<p>Concentração de Fórmula e Concentração de habilidade <strong>disputam o mesmo espaço</strong>. Não é possível manter as duas.</p>
+<h3 id="secao-37-4">37.4 Refluxo <em>(conjurar no desespero)</em></h3>
+<p>Um conjurador pode tentar uma Fórmula <strong>sem o Repositório</strong> ou de um <strong>Círculo acima do seu nível mínimo</strong>. Isso exige um teste de <strong>Mitologia contra CD 10 + 3 por Círculo</strong> da Fórmula.</p>
+<ul><li><strong>Sucesso:</strong> a Fórmula funciona normalmente e o custo é pago.</li><li><strong>Falha:</strong> o MP é gasto assim mesmo, a Fórmula não acontece, e o conjurador sofre <strong>Refluxo</strong>: 1d6 de dano por Círculo e fica <strong>Atordoado</strong> até o fim do seu próximo turno.</li></ul>
+<p>Não é possível dar Refluxo em Fórmulas de Círculo 4.</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-38">38. Descrença</h2>
+<p>Esta é a regra que separa magia de todo o resto do sistema.</p>
+<div class="destaque"><p>Uma criatura que tenha <strong>motivo para duvidar</strong> de uma criação de Névoa pode tentar a <strong>Descrença</strong> de duas formas. Com análise, faz <strong>Investigação contra a CD de Névoa</strong>. Com força interior, o conjurador faz <strong>Efeito de Fórmula contra a Vontade passiva</strong> dela. Sucesso na Investigação ou erro da Fórmula significa que a criatura deixou de acreditar.</p></div><h2 id="secao-36"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3h12M6 4v11M9 8h6M9 12h6"/></svg>36. O Repositório e as Fórmulas</h2>
+<p>Uma <strong>Fórmula</strong> é uma instrução registrada para dobrar a Névoa de um jeito específico. Ela não é memorizada: é <strong>consultada</strong>.</p>
+<p>O <strong>Repositório</strong> é onde as Fórmulas ficam. Cada conjurador escolhe a forma do seu na Iniciação:</p>
+<div class="rolagem"><table>
+<thead><tr><th>Repositório</th><th>Vantagem</th><th>Risco</th></tr></thead>
+<tbody>
+<tr><td><strong>Grimório</strong> — caderno, códice, pasta de anotações</td><td>fácil de expandir e copiar</td><td>pode ser roubado, molhado, queimado</td></tr>
+<tr><td><strong>Tatuagens</strong> — as Fórmulas na própria pele</td><td>nunca é perdido nem desarmado</td><td>expandir exige um místes e dias de trabalho; as marcas são visíveis</td></tr>
+<tr><td><strong>Cordel de nós</strong> — cordas, contas, amuletos amarrados</td><td>rápido de consultar, discreto</td><td>se romper, as Fórmulas se embaralham até serem reorganizadas</td></tr>
+<tr><td><strong>Marcas de giz</strong> — desenhadas na hora sobre qualquer superfície</td><td>improvisável em qualquer lugar</td><td>precisa ser redesenhado a cada Descanso Longo</td></tr>
+</tbody>
+</table></div>
+<p><strong>Fórmulas não ocupam espaço de Memória.</strong> Esse é o contraste central com as habilidades elementais: um semideus tem poucas habilidades sempre prontas na Memória; um conjurador pode ter dezenas de Fórmulas, mas depende de um objeto, de gestos e de voz para usá-las.</p>
+<p><strong>Sem o Repositório em mãos, você não conjura</strong> — exceto pela regra de Refluxo (37.4).</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-37">37. Conjuração</h2>
+<h3 id="secao-37-1">37.1 Círculos e custo</h3>
+<p>Fórmulas se organizam em <strong>Círculos</strong> de 0 a 4, com a mesma estrutura de custo das habilidades:</p>
+<div class="rolagem"><table>
+<thead><tr><th>Círculo</th><th>Poder</th><th>Custo em MP</th><th>Nível mínimo</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Truque</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>Menor</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>Média</td><td>4</td><td>5</td></tr>
+<tr><td>3</td><td>Maior</td><td>6</td><td>10</td></tr>
+<tr><td>4</td><td>Suprema</td><td>9</td><td>15</td></tr>
+</tbody>
+</table></div>
+<p>Fórmulas de Círculo 0 podem ser conjuradas à vontade, sem custo.</p>
+<h3 id="secao-37-2">37.2 Componentes</h3>
+<p>Toda Fórmula exige componentes. Eles são o que torna a magia <strong>interrompível</strong>, e é por isso que ela pode ser mais versátil que uma habilidade elemental sem ficar melhor que ela.</p>
+<ul><li><strong>Voz (V)</strong> — uma palavra ou frase dita em voz audível. Impossível enquanto <strong>Silenciado</strong>.</li><li><strong>Gesto (G)</strong> — um traçado com uma mão livre. Impossível se ambas as mãos estiverem ocupadas, ou se estiver <strong>Preso</strong>, <strong>Paralisado</strong> ou <strong>Agarrado</strong> de forma que prenda os braços.</li><li><strong>Foco (F)</strong> — o Repositório precisa estar acessível: em mãos, na pele, ou ao alcance imediato.</li></ul>
+<p>Uma arma de uma mão e um escudo ocupam as duas mãos. Um conjurador que queira lutar e conjurar precisa resolver isso — largando o escudo, usando arma Versátil, ou escolhendo Fórmulas sem Gesto.</p>
+<h3 id="secao-37-3">37.3 Concentração</h3>
+<p>Fórmulas com duração prolongada exigem <strong>Concentração</strong>, seguindo as regras já existentes no <a href="livro-do-jogador.html#cap7">Capítulo Sete do Livro do Jogador</a>: só uma por vez. Ao sofrer dano, a fonte faz uma Rolagem de Efeito contra sua Fortitude; use o bônus definido naquela regra. Um erro mantém a Concentração e um acerto a encerra.</p>
+<p>Concentração de Fórmula e Concentração de habilidade <strong>disputam o mesmo espaço</strong>. Não é possível manter as duas.</p>
+<h3 id="secao-37-4">37.4 Refluxo <em>(conjurar no desespero)</em></h3>
+<p>Um conjurador pode tentar uma Fórmula <strong>sem o Repositório</strong> ou de um <strong>Círculo acima do seu nível mínimo</strong>. Isso exige um teste de <strong>Mitologia contra CD 10 + 3 por Círculo</strong> da Fórmula.</p>
+<ul><li><strong>Sucesso:</strong> a Fórmula funciona normalmente e o custo é pago.</li><li><strong>Falha:</strong> o MP é gasto assim mesmo, a Fórmula não acontece, e o conjurador sofre <strong>Refluxo</strong>: 1d6 de dano por Círculo e fica <strong>Atordoado</strong> até o fim do seu próximo turno.</li></ul>
+<p>Não é possível dar Refluxo em Fórmulas de Círculo 4.</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-38">38. Descrença</h2>
+<p>Esta é a regra que separa magia de todo o resto do sistema.</p>
+<div class="destaque"><p>Uma criatura que tenha <strong>motivo para duvidar</strong> de uma criação de Névoa pode tentar a <strong>Descrença</strong> de duas formas. Com análise, faz <strong>Investigação contra a CD de Névoa</strong>. Com força interior, o conjurador faz <strong>Efeito de Fórmula contra a Vontade passiva</strong> dela. Sucesso na Investigação ou erro da Fórmula significa que a criatura deixou de acreditar.</p></div><h2 id="secao-37"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>37. Conjuração</h2><figure class="arte"><img src="imagens/arte/gri-ritual.webp" width="900" height="600" loading="lazy" alt="Uma jovem ajoelhada num círculo de giz com velas e chaves de bronze"><figcaption>Magia se aprende.</figcaption></figure>
+<h3 id="secao-37-1">37.1 Círculos e custo</h3>
+<p>Fórmulas se organizam em <strong>Círculos</strong> de 0 a 4, com a mesma estrutura de custo das habilidades:</p>
+<div class="rolagem"><table>
+<thead><tr><th>Círculo</th><th>Poder</th><th>Custo em MP</th><th>Nível mínimo</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Truque</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>Menor</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>Média</td><td>4</td><td>5</td></tr>
+<tr><td>3</td><td>Maior</td><td>6</td><td>10</td></tr>
+<tr><td>4</td><td>Suprema</td><td>9</td><td>15</td></tr>
+</tbody>
+</table></div>
+<p>Fórmulas de Círculo 0 podem ser conjuradas à vontade, sem custo.</p>
+<h3 id="secao-37-2">37.2 Componentes</h3>
+<p>Toda Fórmula exige componentes. Eles são o que torna a magia <strong>interrompível</strong>, e é por isso que ela pode ser mais versátil que uma habilidade elemental sem ficar melhor que ela.</p>
+<ul><li><strong>Voz (V)</strong> — uma palavra ou frase dita em voz audível. Impossível enquanto <strong>Silenciado</strong>.</li><li><strong>Gesto (G)</strong> — um traçado com uma mão livre. Impossível se ambas as mãos estiverem ocupadas, ou se estiver <strong>Preso</strong>, <strong>Paralisado</strong> ou <strong>Agarrado</strong> de forma que prenda os braços.</li><li><strong>Foco (F)</strong> — o Repositório precisa estar acessível: em mãos, na pele, ou ao alcance imediato.</li></ul>
+<p>Uma arma de uma mão e um escudo ocupam as duas mãos. Um conjurador que queira lutar e conjurar precisa resolver isso — largando o escudo, usando arma Versátil, ou escolhendo Fórmulas sem Gesto.</p>
+<h3 id="secao-37-3">37.3 Concentração</h3>
+<p>Fórmulas com duração prolongada exigem <strong>Concentração</strong>, seguindo as regras já existentes no <a href="livro-do-jogador.html#cap7">Capítulo Sete do Livro do Jogador</a>: só uma por vez. Ao sofrer dano, a fonte faz uma Rolagem de Efeito contra sua Fortitude; use o bônus definido naquela regra. Um erro mantém a Concentração e um acerto a encerra.</p>
+<p>Concentração de Fórmula e Concentração de habilidade <strong>disputam o mesmo espaço</strong>. Não é possível manter as duas.</p>
+<h3 id="secao-37-4">37.4 Refluxo <em>(conjurar no desespero)</em></h3>
+<p>Um conjurador pode tentar uma Fórmula <strong>sem o Repositório</strong> ou de um <strong>Círculo acima do seu nível mínimo</strong>. Isso exige um teste de <strong>Mitologia contra CD 10 + 3 por Círculo</strong> da Fórmula.</p>
+<ul><li><strong>Sucesso:</strong> a Fórmula funciona normalmente e o custo é pago.</li><li><strong>Falha:</strong> o MP é gasto assim mesmo, a Fórmula não acontece, e o conjurador sofre <strong>Refluxo</strong>: 1d6 de dano por Círculo e fica <strong>Atordoado</strong> até o fim do seu próximo turno.</li></ul>
+<p>Não é possível dar Refluxo em Fórmulas de Círculo 4.</p>
+<div class="ornamento">❖</div>
+<h2 id="secao-38"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/></svg>38. Descrença</h2>
+<p>Esta é a regra que separa magia de todo o resto do sistema.</p>
+<div class="destaque"><p>Uma criatura que tenha <strong>motivo para duvidar</strong> de uma criação de Névoa pode tentar a <strong>Descrença</strong> de duas formas. Com análise, faz <strong>Investigação contra a CD de Névoa</strong>. Com força interior, o conjurador faz <strong>Efeito de Fórmula contra a Vontade passiva</strong> dela. Sucesso na Investigação ou erro da Fórmula significa que a criatura deixou de acreditar.</p></div><figure class="arte"><img src="imagens/arte/gri-descrenca.webp" width="900" height="600" loading="lazy" alt="Um homem de terno encara um centauro que se desfaz em névoa"><figcaption>Quem duvida, atravessa.</figcaption></figure><figure class="diag"><ol class="fluxo"><li><b>Motivo</b><span>estudar, tocar, sofrer ou contradizer</span></li><li><b>Teste</b><span>Investigação contra a CD, ou Fórmula contra a Vontade</span></li><li><b>Vestida</b><span>a criação fica translúcida</span></li><li><b>Densa</b><span>enfraquece pela metade</span></li></ol><figcaption>Cada criatura testa por si.</figcaption></figure>
 <p>Existe motivo para duvidar quando a criatura:</p>
 <ul><li>gasta uma <strong>ação</strong> estudando deliberadamente a criação;</li><li><strong>interage fisicamente</strong> com ela (toca, atravessa, tenta abrir);</li><li><strong>sofre um efeito</strong> dela — dano, condição, bloqueio de caminho;</li><li>vê algo que contradiz a criação de forma inescapável (a porta que você criou está numa parede que ela acabou de derrubar).</li></ul>
 <p>Cada criatura testa por si. A Descrença <strong>nunca é coletiva</strong>: seu companheiro continuar acreditando não te faz voltar a acreditar.</p>
@@ -1202,7 +1344,7 @@ Efeito de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiên
 <p><strong>A Fera de Névoa não se paga em dano.</strong> Medida dentro de combate completo, ela mudou a taxa de vitória do grupo em <strong>−2% a +3%</strong> — ou seja, nada. Ela vale pelo corpo que ocupa o caminho, pelo faro e pelo que obriga o inimigo a resolver, não pelos 2d6.</p>
 <p>Para reproduzir: <span class="dado">sim/nevoa.py</span>.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-39">39. As cinco Vias</h2>
+<h2 id="secao-39"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h5v-5h4v-5h4V6h5M3 21h18"/></svg>39. As cinco Vias</h2>
 <p>Toda Fórmula pertence a uma Via. A Via não limita quem pode aprender — serve para organizar o estudo e para o Mestre julgar Fórmulas novas.</p>
 <div class="rolagem"><table>
 <thead><tr><th>Via</th><th>Domínio</th></tr></thead>
@@ -1215,7 +1357,7 @@ Efeito de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiên
 </tbody>
 </table></div>
 <div class="ornamento">❖</div>
-<h2 id="secao-40">40. Fórmulas iniciais</h2>
+<h2 id="secao-40"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3h12M6 4v11M9 8h6M9 12h6"/></svg>40. Fórmulas iniciais</h2>
 <p>Formato: <strong>Nome</strong> (Via) — Componentes · Ação · Alcance · Duração · Densidade.</p>
 <h3>Círculo 0 — 0 MP</h3>
 <p><strong>Fiapo de Névoa</strong> (Véu) — V, G · ação · 9 m · 1 minuto · Vestida Cria uma imagem ou um som do tamanho de uma mão: uma chama, uma voz distante, um vulto na esquina. Não causa dano nem move objetos. Serve para distrair, sinalizar e mentir.</p>
@@ -1244,7 +1386,7 @@ Efeito de Fórmula  = 1d20 + modificador de Inteligência + bônus de proficiên
 <p><strong>Rasgar o Véu</strong> (Caminho) — V, G, F · 1 minuto · toque · 1 minuto · Densa Abre um portal de névoa para um lugar que você já visitou pessoalmente, a até 1 quilômetro. Até oito criaturas atravessam. O Mestre pode exigir um ponto de referência físico, e a Névoa cobra pedágio de quem atravessa sem convite.</p>
 <p><strong>A Névoa Obedece</strong> (Véu) — V, G, F · ação · 30 m · 1 hora · Vestida Você reescreve uma cena inteira para todos os mortais comuns presentes. O combate vira um acidente de trânsito, o monstro vira um cachorro solto, o corpo vira um saco de lixo. Criaturas capazes de descrer testam normalmente — e essa Fórmula existe principalmente para resolver o <em>depois</em> de uma luta em público.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-41">41. Criando novas Fórmulas</h2>
+<h2 id="secao-41"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>41. Criando novas Fórmulas</h2>
 <p>Fórmulas novas usam <strong>o mesmo motor do sistema de criação de habilidades</strong> (Parte IV): efeito principal, efeitos adicionais com custo progressivo, modificadores de custo, tabelas de dano por nível. Trate <strong>Círculo</strong> e <strong>nível de habilidade</strong> como a mesma escala.</p>
 <p>Sobre isso, quatro regras próprias da Névoa:</p>
 <p><strong>1. Magia não cura.</strong> A mesma proibição das habilidades elementais. A Névoa imita, protege e engana; não fecha ferimentos. PV temporários, sim.</p>
@@ -1270,7 +1412,7 @@ O que acontece contra quem descrê:
 Descrição narrativa:</pre>
 <p>O último campo não é decoração. <strong>Uma Fórmula sem resposta para a Descrença não está pronta.</strong></p>
 <div class="ornamento">❖</div>
-<h2 id="secao-42">42. Como se aprende uma Fórmula nova</h2>
+<h2 id="secao-42"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3c-4 4-3 13 5 13s9-9 5-13M9 6v10M12 6v10M15 6v10M9 21h6M12 16v5M7 6h10"/></svg>42. Como se aprende uma Fórmula nova</h2>
 <p>Depois da Iniciação, cada Fórmula é conquistada individualmente. Isso é uma <strong>Atividade de Interlúdio</strong> (Parte VIII), e exige uma fonte:</p>
 <div class="rolagem"><table>
 <thead><tr><th>Fonte</th><th>O que é preciso</th></tr></thead>
@@ -1284,7 +1426,7 @@ Descrição narrativa:</pre>
 <p><strong>Teste de aprendizado:</strong> Mitologia contra <strong>CD 10 + 3 por Círculo</strong>. Cada Ação de Interlúdio concede uma tentativa. Em uma falha, o tempo é gasto e o personagem tenta de novo depois.</p>
 <p>Círculo 0 é a exceção: qualquer conjurador aprende um truque novo com uma única Ação de Interlúdio, sem teste, desde que tenha a fonte.</p>
 <div class="ornamento">❖</div>
-<h2 id="secao-43">43. Limites gerais da Magia da Névoa</h2>
+<h2 id="secao-43"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M6 21h12M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/></svg>43. Limites gerais da Magia da Névoa</h2>
 <ol><li>Toda Fórmula precisa de um Repositório acessível, salvo por Refluxo.</li><li>Fórmulas não ocupam Memória — o limite é o MP e o tempo de aprendizado.</li><li>O Atributo de Conjuração é sempre Inteligência.</li><li>Magia não recupera Pontos de Vida.</li><li>Toda criação de Névoa declara sua densidade.</li><li>Mortais comuns nunca descrem. Clarividentes sempre descrem.</li><li>A Descrença é individual e permanente para aquela criação.</li><li>Concentração de Fórmula e de habilidade não coexistem.</li><li>Uma Fórmula que ignora componentes paga por isso.</li><li>Toda Fórmula nova precisa da aprovação do Mestre — e de uma resposta escrita para o que acontece quando alguém deixa de acreditar nela.</li></ol></section>
 
 <footer class="colofao">
@@ -1299,7 +1441,7 @@ Descrição narrativa:</pre>
   habilidades elementais com outro nome.</p>
   <p><strong>O que ainda falta.</strong> Fórmulas de Círculo 3 e 4 em maior número,
   e regras para itens que armazenam Fórmulas.</p>
-  <p class="versao-do-livro">Versão <strong>0.19.0</strong> · 26/09/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
+  <p class="versao-do-livro">Versão <strong>0.20.0</strong> · 14/12/2026 · o histórico de cada número está no CHANGELOG do repositório.</p>
 </footer>
 
 </div><!-- /mancha -->
