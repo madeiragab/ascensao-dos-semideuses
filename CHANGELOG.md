@@ -14,6 +14,7 @@ revisão.
 - Capas novas nos cinco livros; a do Guia do Mestre corrige "Ascenção" para "Ascensão".
 - Página inicial nova, animada, com as capas em carrossel.
 - Site com fundo cósmico animado e pinturas próprias.
+- Recorte das ilustrações refeito e uma arte para cada classe.
 - Nenhuma regra mudou.
 
 ## [0.19.0] - 2026-09-26
