@@ -5,7 +5,7 @@ Os diagramas repetem números que já estão no texto: mudou a regra, mude aqui.
 import pathlib
 import re
 
-from icones_itens import por_nas_tabelas
+from icones_itens import nos_titulos, por_nas_tabelas
 
 RAIZ = pathlib.Path(__file__).parent
 
@@ -147,6 +147,7 @@ table[data-cartas] td:first-child::before{display:none}
 svg.item{display:block;width:4.2rem;height:4.2rem;margin:0 auto .5rem;padding:.6rem;border-radius:14px;border:2px solid var(--bronze);background:radial-gradient(circle at 50% 35%,#3a1d12,#17100d);fill:#f2b765}
 /* o que o item faz, antes de tudo */
 table[data-cartas] td:first-child{order:-2}
+table[data-cartas] td:nth-child(n){width:auto}
 table[data-cartas] td[data-efeito]{order:-1;display:block;text-align:left;margin-bottom:.5rem;padding:.6rem .65rem;border:1px solid var(--bronze);border-left:4px solid var(--acento);border-radius:8px;background:var(--acento-fraco);font-size:.86rem}
 table[data-cartas] td[data-efeito]::before{display:block;margin-bottom:.25rem;color:var(--acento)}
 table[data-cartas] td[data-efeito] .k{color:var(--acento);font-weight:800}
@@ -156,6 +157,7 @@ table[data-cartas] td[data-efeito] .k{color:var(--acento);font-weight:800}
 table[data-cartas] td[data-l="Dano"],table[data-cartas] td[data-l="DEF"]{order:-1;justify-content:center;align-items:center;margin-bottom:.45rem;padding:.35rem;border:0;border-radius:8px;background:#9c3d14;color:#fff;font:800 1.25rem var(--sans)}
 table[data-cartas] td[data-l="DEF"]{background:#44596a}
 table[data-cartas] td[data-l="Dano"]::before,table[data-cartas] td[data-l="DEF"]::before{color:#ffe7c2}
+svg.brasao{width:2.6rem;height:2.6rem;margin-right:.6rem;padding:.35rem;vertical-align:-.8rem;border-radius:10px;border:2px solid var(--bronze);background:radial-gradient(circle at 50% 35%,#3a1d12,#17100d);fill:#f2b765}
 .credito{text-align:center;font-size:.75em;color:var(--texto-suave);padding:0 1rem}
 """
 
@@ -165,6 +167,10 @@ CLASSES = [
     ("Furioso", "cls-furioso", "Uma furiosa salta girando um machado de duas lâminas"),
     ("Oráculo", "cls-oraculo", "Um oráculo segura uma tigela de luz cercado por fios dourados"),
 ]
+
+
+CREDITO = ('<p class="credito">Ícones: <a href="https://game-icons.net">game-icons.net</a> '
+           '(Lorc, Delapouite e outros), CC BY 3.0.</p>')
 
 
 def enfeitar(html, pagina):
@@ -184,7 +190,7 @@ def enfeitar(html, pagina):
         usados.add(k)
         nome, blocos = itens[k]
         # abertura escrita à mão: <h2/> <p>subtítulo</p> </div> — os blocos vão depois dela
-        ab = re.compile(r"\s*<p>.*?</p>\s*</div>", re.S).match(html, m.end())
+        ab = re.compile(r"\s*<p>(?:(?!</p>).)*</p>\s*</div>", re.S).match(html, m.end())
         corte = ab.end() if ab else m.end()
         saida += [html[fim:m.start()], m.group(1), icone(nome), m.group(2), "</h2>",
                   html[m.end():corte], blocos]
@@ -194,12 +200,12 @@ def enfeitar(html, pagina):
     if faltam:
         raise SystemExit(f"{pagina}: títulos não encontrados para enfeitar: {sorted(faltam)}")
     final = "".join(saida)
+    if pagina != "ficha.html":
+        final = nos_titulos(por_nas_tabelas(final, exigir=pagina == "livro-do-jogador.html"))
+        if pagina != "livro-do-jogador.html" and ('<svg class="item"' in final or '<svg class="brasao"' in final):
+            final += CREDITO
     if pagina == "livro-do-jogador.html":
-        final = por_nas_tabelas(final)
-        # a licença CC BY 3.0 pede o crédito
-        final = final.replace("</body>", '<p class="credito">Ícones de itens: <a href="https://game-icons.net">game-icons.net</a> '
-                              '(Lorc, Delapouite e outros), CC BY 3.0.</p></body>') if "</body>" in final else final + (
-            '<p class="credito">Ícones de itens: <a href="https://game-icons.net">game-icons.net</a> (Lorc, Delapouite e outros), CC BY 3.0.</p>')
+        final += CREDITO
         for nome, arq, alt in CLASSES:
             final, n = re.subn(rf'(>{nome}</h3>\s*</div>)',
                                lambda m: m.group(1) + arte(arq, alt, ""), final, count=1)

@@ -17,6 +17,8 @@ revisão.
 - Recorte das ilustrações refeito e uma arte para cada classe.
 - Um ícone desenhado em cada item (game-icons.net, CC BY 3.0).
 - Tabelas redesenhadas; cada item vira um cartão.
+- Cartões e ícones também em parentes, condições, perícias, atributos, Vias, criaturas e perigos.
+- Corrige o Grimório, que saía com o texto repetido três vezes.
 - Nenhuma regra mudou.
 
 ## [0.19.0] - 2026-09-26
