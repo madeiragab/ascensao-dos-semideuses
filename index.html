@@ -313,7 +313,6 @@ function $id(i) { return document.getElementById(i); }
 {
   raiz.classList.add("abrindo");
   const solta = () => raiz.classList.remove("abrindo"), pula = () => { abertura.remove(); solta(); };
-  setTimeout(solta, 2300);
   abertura.addEventListener("click", pula);
   addEventListener("keydown", pula, {once: true});
 }
@@ -436,6 +435,26 @@ function quadro(t) {
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches ? .35 : 1;
 {
   tamanho(); addEventListener("resize", tamanho); requestAnimationFrame(quadro);
+}
+
+// pré-carga: a abertura só sai de cena depois que todas as imagens estão prontas (teto de 8 s)
+{
+  const fundos = ["fundo", "const1", "const2", "const3"].map(n => Object.assign(new Image(), {src: `imagens/site/${n}.webp`}));
+  const tudo = Promise.allSettled([...fundos, ...document.images].map(i => { i.loading = "eager"; return i.decode(); }));
+  let pronto = false, presas = [];
+  const libera = () => {
+    if (pronto) return;
+    pronto = true;
+    presas.forEach(a => a.play());
+    setTimeout(() => raiz.classList.remove("abrindo"), presas.length ? 400 : Math.max(0, 2300 - performance.now()));
+  };
+  setTimeout(() => {
+    if (pronto || !abertura.isConnected) return;
+    presas = abertura.getAnimations({subtree: true}).filter(a => /portao|estoura|some|sumir/.test(a.animationName));
+    presas.forEach(a => a.pause());
+  }, Math.max(0, 1800 - performance.now()));
+  tudo.then(libera);
+  setTimeout(libera, 8000);
 }
 </script>
 </body>
