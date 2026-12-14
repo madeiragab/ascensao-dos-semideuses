@@ -116,12 +116,6 @@ footer a{color:var(--bronze)}
 .revela{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .revela.visivel{opacity:1;transform:none}
 @media (max-width:820px){.bloco{grid-template-columns:1fr;gap:22px}.bloco.inv .arte{order:0}.secao{padding:52px 18px}}
-/* menos movimento: ficam os fades; some o que desloca */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-property:opacity!important}
-  .revela,.escada li{transform:none}
-  #brasas{display:none}}
 /* ---------- abertura: o selo acende e os portões se abrem ---------- */
 .abertura{position:fixed;inset:0;z-index:200;cursor:pointer;overflow:hidden;animation:some 0s 3.2s forwards}
 .abertura i{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(circle at var(--x) 50%,#3a1d12,#100D0C 60%);animation:portao 1s cubic-bezier(.7,0,.2,1) 2.2s forwards}
@@ -147,7 +141,20 @@ footer a{color:var(--bronze)}
 @keyframes some{to{visibility:hidden}}
 /* a página só começa a se mexer quando os portões abrem */
 .abrindo header *,.abrindo .estante,.abrindo .estante *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.abertura{display:none}}
+/* menos movimento: ficam os fades, os brilhos e o traço do selo; some o que desloca, gira ou dá zoom */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1 .l,header .lema,.estante{animation-name:aparece!important}
+  .arte img,.desce,.ceu::before,.livro.ativo::after,.painel>div{animation:none}
+  .livro,.seta,.ler,.pilar,.classe img,.arte img{transition-property:opacity,box-shadow,filter}
+  .revela,.escada li{transform:none}
+  .abertura{animation:sumir .9s 2.2s forwards,some 0s 3.1s forwards}
+  .abertura i,.abertura div{animation:none}
+  .abertura div::before{animation:acende 1s .7s forwards}
+  .abertura svg .anel{display:none}
+  .abertura b{animation:acende .6s .8s forwards}}
+@keyframes aparece{from{opacity:0}}
+@keyframes sumir{to{opacity:0}}
 </style>
 <noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
@@ -281,7 +288,7 @@ footer a{color:var(--bronze)}
 // abertura: clique ou tecla pula; some sozinha mesmo sem isto
 const abertura = $id("abertura"), raiz = document.documentElement;
 function $id(i) { return document.getElementById(i); }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+{
   raiz.classList.add("abrindo");
   const solta = () => raiz.classList.remove("abrindo"), pula = () => { abertura.remove(); solta(); };
   setTimeout(solta, 2300);
@@ -390,11 +397,11 @@ function quadro(t) {
   ctx.clearRect(0, 0, W, H);
   for (const s of estrelas) ponto(s.x, s.y, s.r * .6, `rgba(246,236,220,${.15 + .75 * Math.abs(Math.sin(t / (600 + s.v * 2000) + s.f))})`);
   faiscas.forEach((s, i) => {
-    s.y -= s.v; s.x += Math.sin(t / 1400 + s.f) * .25;
+    s.y -= s.v * calmo; s.x += Math.sin(t / 1400 + s.f) * .25 * calmo;
     if (s.y < -10) faiscas[i] = nova();
     ponto(s.x, s.y, s.r, `rgba(247,${150 + s.r * 40 | 0},80,.55)`);
   });
-  if (!cometa && t > proximo) cometa = {x: Math.random() * W * .7, y: Math.random() * H * .4, t};
+  if (calmo === 1 && !cometa && t > proximo) cometa = {x: Math.random() * W * .7, y: Math.random() * H * .4, t};
   if (cometa) {
     const p = (t - cometa.t) / 1100, x = cometa.x + p * 420, y = cometa.y + p * 190;
     const g = ctx.createLinearGradient(x - 140, y - 63, x, y);
@@ -404,7 +411,8 @@ function quadro(t) {
   }
   requestAnimationFrame(quadro);
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches ? .35 : 1;
+{
   tamanho(); addEventListener("resize", tamanho); requestAnimationFrame(quadro);
 }
 </script>
