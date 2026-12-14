@@ -20,9 +20,22 @@ body{margin:0;background:#100D0C;color:var(--texto);
   font:17px/1.65 Charter,"Sitka Text",Georgia,serif;overflow-x:hidden}
 #brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .ceu{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.ceu::before{content:"";position:absolute;inset:-4%;background:url(imagens/site/fundo.webp) center/cover;animation:deriva 24s ease-in-out infinite alternate}
-.ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#100D0C33,#100D0Cb3 75%),linear-gradient(#0000 40%,#100D0Ccc)}
-@keyframes deriva{from{transform:scale(1.02) translate(1.5%,1%)}to{transform:scale(1.18) translate(-3%,-2.5%)}}
+/* .tela tem a proporção da pintura e cobre a janela: as porcentagens caem sempre no mesmo desenho */
+.tela{position:absolute;left:50%;top:50%;width:max(100vw,150vh);aspect-ratio:3/2;translate:-50% -50%}
+.tela,.tela i{background:url(imagens/site/fundo.webp) center/100% 100%}
+/* cada constelação respira no seu ritmo */
+.tela i{position:absolute;inset:0;mix-blend-mode:screen;filter:brightness(1.5) saturate(1.3);opacity:0;transform-origin:var(--o);
+  -webkit-mask:radial-gradient(var(--m),#000 40%,#0000);mask:radial-gradient(var(--m),#000 40%,#0000);animation:respira var(--t) ease-in-out var(--d,0s) infinite alternate}
+.tela i:nth-of-type(1){--m:22% 40% at 14% 36%;--o:14% 36%;--t:3.6s}
+.tela i:nth-of-type(2){--m:25% 22% at 49% 13%;--o:49% 13%;--t:4.4s;--d:-2.5s}
+.tela i:nth-of-type(3){--m:22% 40% at 87% 36%;--o:87% 36%;--t:4s;--d:-1.2s}
+@keyframes respira{from{opacity:0;transform:scale(1)}to{opacity:1;transform:scale(1.035)}}
+.tela svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tela circle{fill:url(#brilho);transform-box:fill-box;transform-origin:center;animation:pisca 2.8s ease-in-out infinite alternate}
+.tela circle:nth-of-type(3n){animation-duration:2.1s;animation-delay:-1s}
+.tela circle:nth-of-type(3n+1){animation-duration:3.7s;animation-delay:-2.2s}
+@keyframes pisca{from{opacity:.05;transform:scale(.4)}to{opacity:1;transform:scale(1.25)}}
+.ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#100D0C80,#100D0C40 75%),linear-gradient(#0000 55%,#100D0Cb3)}
 /* clarões da nebulosa: acendem e passeiam */
 .ceu b{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,#e8632c66,#0000);mix-blend-mode:screen;animation:clarao 11s ease-in-out infinite alternate}
 .ceu b:first-child{left:-25vmax;top:-20vmax}
@@ -152,7 +165,8 @@ footer a{color:var(--bronze)}
   html{scroll-behavior:auto}
   h1 .l,header .lema,.estante{animation-name:aparece!important}
   .arte img,.desce,.livro.ativo::after,.painel>div{animation:none}
-  .ceu::before{animation-duration:45s}
+  .tela i{animation-name:aparece-some}
+  .tela circle{animation-name:acende-apaga}
   .ceu b{animation-duration:24s}
   .livro,.seta,.ler,.pilar,.classe img,.arte img{transition-property:opacity,box-shadow,filter}
   .revela,.escada li{transform:none}
@@ -161,13 +175,15 @@ footer a{color:var(--bronze)}
   .abertura div::before{animation:acende 1s .7s forwards}
   .abertura svg .anel{display:none}
   .abertura b{animation:acende .6s .8s forwards}}
+@keyframes aparece-some{from{opacity:0}to{opacity:1}}
+@keyframes acende-apaga{from{opacity:.05}to{opacity:1}}
 @keyframes aparece{from{opacity:0}}
 @keyframes sumir{to{opacity:0}}
 </style>
 <noscript><style>.revela{opacity:1;transform:none}.escada li{transform:none}</style></noscript>
 </head>
 <body>
-<div class="ceu" aria-hidden="true"><b></b><b></b></div>
+<div class="ceu" aria-hidden="true"><div class="tela"><i></i><i></i><i></i><svg viewBox="0 0 1536 1024"><radialGradient id="brilho"><stop stop-color="#fff6e0"/><stop offset=".22" stop-color="#ffd08a"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient><circle cx="132" cy="84" r="26"/><circle cx="218" cy="168" r="18"/><circle cx="208" cy="273" r="20"/><circle cx="240" cy="300" r="14"/><circle cx="232" cy="480" r="15"/><circle cx="445" cy="541" r="16"/><circle cx="112" cy="603" r="18"/><circle cx="354" cy="288" r="13"/><circle cx="592" cy="58" r="16"/><circle cx="737" cy="130" r="18"/><circle cx="893" cy="178" r="15"/><circle cx="933" cy="28" r="14"/><circle cx="688" cy="255" r="13"/><circle cx="920" cy="132" r="17"/><circle cx="1365" cy="141" r="20"/><circle cx="1465" cy="213" r="17"/><circle cx="1362" cy="340" r="19"/><circle cx="1412" cy="431" r="24"/><circle cx="1275" cy="563" r="20"/><circle cx="1250" cy="411" r="14"/></svg></div><b></b><b></b></div>
 <div class="abertura" id="abertura" aria-hidden="true">
   <i></i><i></i>
   <div>
