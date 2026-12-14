@@ -16,12 +16,12 @@
   --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#070512;color:var(--texto);
+body{margin:0;background:#100D0C;color:var(--texto);
   font:17px/1.65 Charter,"Sitka Text",Georgia,serif;overflow-x:hidden}
 #brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .ceu{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .ceu::before{content:"";position:absolute;inset:-4%;background:url(imagens/site/fundo.webp) center/cover;animation:deriva 40s ease-in-out infinite alternate}
-.ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#07051233,#070512b3 75%),linear-gradient(#0000 40%,#070512cc)}
+.ceu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#100D0C33,#100D0Cb3 75%),linear-gradient(#0000 40%,#100D0Ccc)}
 @keyframes deriva{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
 #progresso{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--brasa),var(--ouro));transform-origin:0 50%;transform:scaleX(0);z-index:100}
 header,main,footer{position:relative;z-index:1}
@@ -81,16 +81,16 @@ h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
 .centro{text-align:center;max-width:700px;margin:0 auto}
 .centro h2::after{margin-inline:auto;transform-origin:50% 50%}
 .pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
-.pilar{background:#0d0a1fcc;border:1px solid #c49a5c33;border-top:3px solid var(--brasa);border-radius:4px;padding:20px;transition:opacity .8s,transform .35s,border-color .3s}
+.pilar{background:#1A1614cc;border:1px solid #c49a5c33;border-top:3px solid var(--brasa);border-radius:4px;padding:20px;transition:opacity .8s,transform .35s,border-color .3s}
 .pilar.visivel:hover{transform:translateY(-5px);border-color:#c49a5c99}
 .pilar h3{margin:0 0 .3em;font:700 21px/1.2 var(--titulo);color:var(--ouro)}
 .pilar p{margin:0;font-size:15.5px}
 .bloco{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .bloco.inv .arte{order:-1}
-.arte{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px #000d,0 0 40px #7b5cff30}
+.arte{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px #000d,0 0 40px #C63F1630}
 .arte img{display:block;width:100%;height:auto;transition:transform 7s ease}
 .arte:hover img{transform:scale(1.08)}
-.arte::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px #f7c77e66,inset 0 0 60px #07051299;pointer-events:none}
+.arte::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px #f7c77e66,inset 0 0 60px #100D0C99;pointer-events:none}
 .d20{width:84px;height:84px;fill:none;stroke:var(--ouro);stroke-width:1.4;stroke-linejoin:round;cursor:pointer}
 .d20:focus{outline:none}.d20:focus-visible{outline:3px solid var(--ouro);outline-offset:5px}
 .d20.rolando{animation:rola .8s cubic-bezier(.3,1.3,.5,1)}
@@ -102,14 +102,14 @@ h1 span:first-child{color:var(--texto);font-size:.55em;letter-spacing:.2em}
   transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--n)*70ms)}
 .visivel .escada li{transform:scaleX(1)}
 .escada b{min-width:1.5em;color:var(--ouro)}
-.cta{text-align:center;padding:130px 20px;max-width:1100px;margin:40px auto;border-radius:8px;background:linear-gradient(#07051255,#070512aa),url(imagens/site/cta.webp) center/cover;box-shadow:0 0 60px #7b5cff33,inset 0 0 0 1px #f7c77e55;text-shadow:0 2px 14px #000}
+.cta{text-align:center;padding:130px 20px;max-width:1100px;margin:40px auto;border-radius:8px;background:linear-gradient(#100D0C55,#100D0Caa),url(imagens/site/cta.webp) center/cover;box-shadow:0 0 60px #C63F1633,inset 0 0 0 1px #f7c77e55;text-shadow:0 2px 14px #000}
 .cta h2{font:700 clamp(28px,4.6vw,44px)/1.1 var(--titulo);margin:0 0 .7em}
 .cta .ler{animation:brilha 2.4s ease-in-out infinite}
 @keyframes brilha{50%{box-shadow:0 0 0 8px #e8632c22,0 10px 30px #e8632c88}}
-.oficina{background:#0d0a1fcc;border-radius:8px;max-width:700px;margin:0 auto;padding:40px 20px;font-size:15px;color:var(--suave)}
+.oficina{background:#1A1614cc;border-radius:8px;max-width:700px;margin:0 auto;padding:40px 20px;font-size:15px;color:var(--suave)}
 .oficina h3{font:12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
 a.linha{color:var(--brasa)}
-.independencia{background:#0d0a1fcc;max-width:760px;margin:0 auto 24px;padding:14px 18px;border:1px solid #c49a5c33;font:13px/1.55 var(--sans);text-align:center;color:var(--suave)}
+.independencia{background:#1A1614cc;max-width:760px;margin:0 auto 24px;padding:14px 18px;border:1px solid #c49a5c33;font:13px/1.55 var(--sans);text-align:center;color:var(--suave)}
 .independencia strong{color:var(--bronze)}
 footer{padding:22px 18px 30px;text-align:center;font:12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A7C69}
 footer a{color:var(--bronze)}
@@ -337,7 +337,7 @@ function tamanho() {
 const ponto = (x, y, r, cor) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); };
 function quadro(t) {
   ctx.clearRect(0, 0, W, H);
-  for (const s of estrelas) ponto(s.x, s.y, s.r * .6, `rgba(225,230,255,${.15 + .75 * Math.abs(Math.sin(t / (600 + s.v * 2000) + s.f))})`);
+  for (const s of estrelas) ponto(s.x, s.y, s.r * .6, `rgba(246,236,220,${.15 + .75 * Math.abs(Math.sin(t / (600 + s.v * 2000) + s.f))})`);
   faiscas.forEach((s, i) => {
     s.y -= s.v; s.x += Math.sin(t / 1400 + s.f) * .25;
     if (s.y < -10) faiscas[i] = nova();
